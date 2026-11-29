@@ -187,23 +187,21 @@ export default function TrackingPage() {
         <div className="bg-white rounded-2xl border border-slate-200/90 shadow-md overflow-hidden animate-in fade-in slide-in-from-top-3">
           {/* Status Header Banner */}
           <div
-            className={`p-5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-              result.data.verificationStatus === 'verified'
-                ? 'bg-blue-50/90 border-blue-200 text-blue-900'
-                : result.data.verificationStatus === 'invalid'
+            className={`p-5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${result.data.verificationStatus === 'verified'
+              ? 'bg-blue-50/90 border-blue-200 text-blue-900'
+              : result.data.verificationStatus === 'invalid'
                 ? 'bg-rose-50/90 border-rose-200 text-rose-900'
                 : 'bg-amber-50/90 border-amber-200 text-amber-900'
-            }`}
+              }`}
           >
             <div className="flex items-center gap-3">
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 ${
-                  result.data.verificationStatus === 'verified'
-                    ? 'bg-blue-600 text-white'
-                    : result.data.verificationStatus === 'invalid'
+                className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 ${result.data.verificationStatus === 'verified'
+                  ? 'bg-blue-600 text-white'
+                  : result.data.verificationStatus === 'invalid'
                     ? 'bg-rose-600 text-white'
                     : 'bg-amber-500 text-white'
-                }`}
+                  }`}
               >
                 {result.data.verificationStatus === 'verified' ? (
                   <CheckCircle2 className="w-5 h-5" />
@@ -221,8 +219,8 @@ export default function TrackingPage() {
                   {result.data.verificationStatus === 'verified'
                     ? 'ĐÃ ĐƯỢC XÁC MINH HỢP LỆ'
                     : result.data.verificationStatus === 'invalid'
-                    ? 'KHÔNG ĐỦ ĐIỀU KIỆN XÁC MINH'
-                    : 'ĐANG CHỜ CÁN BỘ XÁC MINH'}
+                      ? 'KHÔNG ĐỦ ĐIỀU KIỆN XÁC MINH'
+                      : 'ĐANG CHỜ CÁN BỘ XÁC MINH'}
                 </span>
               </div>
             </div>
@@ -241,7 +239,7 @@ export default function TrackingPage() {
                 {result.data.verificationStatus === 'verified' &&
                   'Phản ánh của bạn đã được cán bộ nhà trường kiểm tra thực địa, đối chiếu và xác nhận có nguy cơ an toàn giao thông cần theo dõi hoặc can thiệp hạ tầng.'}
                 {result.data.verificationStatus === 'pending' &&
-                  'Phản ánh của bạn đã được mã hóa và lưu trữ an toàn trong hàng đợi. Cán bộ Tổ An toàn Trường THPT Tam Hiệp sẽ thẩm định trong khung giờ cao điểm gần nhất.'}
+                  'Phản ánh của bạn đã được mã hóa và lưu trữ an toàn trong hàng đợi. Cán bộ Tổ An toàn phụ trách khu vực sẽ thẩm định trong khung giờ cao điểm gần nhất.'}
                 {result.data.verificationStatus === 'invalid' &&
                   'Rất tiếc, phản ánh chưa đáp ứng đủ tiêu chuẩn thẩm định an toàn trường học hoặc thông tin vị trí không rõ ràng.'}
               </p>

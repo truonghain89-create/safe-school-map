@@ -62,24 +62,24 @@ export default function AboutPage() {
         </Card>
       </section>
 
-      {/* 2. Phạm vi thí điểm: Trường THPT Tam Hiệp */}
+      {/* 2. Phạm vi địa lý & Định hướng phát triển */}
       <section className="space-y-4">
         <div className="flex items-center gap-2 text-navy-950">
           <School className="w-5 h-5 text-blue-600" />
-          <h2 className="text-xl font-bold tracking-tight">2. Phạm vi thí điểm ban đầu</h2>
+          <h2 className="text-xl font-bold tracking-tight">2. Phạm vi địa lý &amp; Định hướng phát triển</h2>
         </div>
         <Card className="block-elevated border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-ui">
           <CardContent className="p-6 sm:p-8 space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block">
-                  Địa điểm trọng tâm thí điểm
+                  Cấu trúc 3 cấp phạm vi
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-navy-950">
-                  {TAM_HIEP_SCHOOL_GEO.name}
+                  Biên Hòa (cũ) &rarr; Định hướng Thành phố Đồng Nai
                 </h3>
                 <p className="text-xs text-slate-600">
-                  {TAM_HIEP_SCHOOL_GEO.address}
+                  Nền tảng hướng tới phục vụ đa trường học, không giới hạn ở một cơ sở giáo dục đơn lẻ.
                 </p>
               </div>
               <Button
@@ -88,12 +88,27 @@ export default function AboutPage() {
                 size="sm"
                 leftIcon={<Map className="w-4 h-4 text-blue-600" />}
               >
-                Xem vị trí trên bản đồ
+                Xem bản đồ số
               </Button>
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="font-bold text-navy-950 block">Định hướng phát triển</span>
+                <span className="text-slate-600 block">Thành phố Đồng Nai theo đơn vị hành chính mới.</span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="font-bold text-navy-950 block">Phạm vi triển khai ban đầu</span>
+                <span className="text-slate-600 block">Khu vực thành phố Biên Hòa trước sắp xếp hành chính (Biên Hòa cũ).</span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="font-bold text-navy-950 block">Địa điểm khảo sát ban đầu</span>
+                <span className="text-slate-600 block">{TAM_HIEP_SCHOOL_GEO.name} (nghiên cứu và thử nghiệm quy trình đầu tiên).</span>
+              </div>
+            </div>
+
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              Trường THPT Tam Hiệp nằm trên trục đường chính Phạm Văn Thuận tại TP. Biên Hòa (cũ) – một tuyến giao thông huyết mạch có lưu lượng xe đông đúc. Kiến trúc hệ thống được thiết kế theo mô hình mở rộng, cho phép dễ dàng tích hợp thêm các trường học khác trong địa bàn TP. Biên Hòa (cũ) và tỉnh Đồng Nai trong tương lai.
+              SAFE SCHOOL MAP hướng đến hỗ trợ theo dõi, tiếp nhận, xác minh và tổng hợp thông tin an toàn giao thông khu vực cổng trường trên phạm vi thành phố Đồng Nai. Trong giai đoạn triển khai ban đầu, dự án tập trung nghiên cứu và khảo sát tại khu vực Biên Hòa cũ làm cơ sở phát triển và mở rộng hệ thống trong tương lai.
             </p>
           </CardContent>
         </Card>

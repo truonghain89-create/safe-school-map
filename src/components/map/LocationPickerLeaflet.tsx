@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { TAM_HIEP_SCHOOL_GEO, BIEN_HOA_GEO, OSM_TILE_CONFIG } from '@/lib/constants/geo';
-import { School, Locate, ZoomIn, ZoomOut, RotateCcw, MapPin } from 'lucide-react';
+import { BIEN_HOA_GEO, OSM_TILE_CONFIG } from '@/lib/constants/geo';
+import { Locate, ZoomIn, ZoomOut, RotateCcw, MapPin } from 'lucide-react';
 import type * as L from 'leaflet';
 
 interface LocationPickerLeafletProps {
@@ -45,12 +45,12 @@ export default function LocationPickerLeaflet({
         shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
       });
 
-      const initialCenter: [number, number] = [lat || TAM_HIEP_SCHOOL_GEO.coordinates.lat, lng || TAM_HIEP_SCHOOL_GEO.coordinates.lng];
+      const initialCenter: [number, number] = [lat || BIEN_HOA_GEO.center.lat, lng || BIEN_HOA_GEO.center.lng];
 
       const map = L.map(mapContainerRef.current, {
         center: initialCenter,
-        zoom: 16,
-        minZoom: 12,
+        zoom: lat && lng ? 15 : BIEN_HOA_GEO.defaultZoom,
+        minZoom: 11,
         maxZoom: 18,
         zoomControl: false,
       });
@@ -171,13 +171,13 @@ export default function LocationPickerLeaflet({
     }
   }, [lat, lng]);
 
-  // Hành động: Đưa về vị trí THPT Tam Hiệp
-  const handleFlyToSchool = useCallback(() => {
+  // Hành động: Đưa về toàn cảnh khu vực Biên Hòa (cũ)
+  const handleFlyToOverview = useCallback(() => {
     if (!mapInstanceRef.current || !markerRef.current) return;
-    const schoolPos = [10.94190, 106.86185] as [number, number]; // Vị trí cổng chính giao Phạm Văn Thuận
-    markerRef.current.setLatLng(schoolPos);
-    mapInstanceRef.current.flyTo(schoolPos, 16, { duration: 1.0 });
-    onChange(schoolPos[0], schoolPos[1]);
+    const overviewPos = [BIEN_HOA_GEO.center.lat, BIEN_HOA_GEO.center.lng] as [number, number];
+    markerRef.current.setLatLng(overviewPos);
+    mapInstanceRef.current.flyTo(overviewPos, BIEN_HOA_GEO.defaultZoom, { duration: 1.0 });
+    onChange(overviewPos[0], overviewPos[1]);
   }, [onChange]);
 
   // Hành động: Lấy vị trí GPS hiện tại của người dùng
@@ -242,12 +242,12 @@ export default function LocationPickerLeaflet({
 
         <button
           type="button"
-          onClick={handleFlyToSchool}
+          onClick={handleFlyToOverview}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-xs font-semibold shadow-sm transition-all active:scale-95"
-          title="Đưa ghim về cổng Trường THPT Tam Hiệp"
+          title="Đưa bản đồ về toàn cảnh khu vực Biên Hòa (cũ)"
         >
-          <School className="w-3.5 h-3.5 text-blue-300" />
-          <span className="hidden sm:inline">Về THPT Tam Hiệp</span>
+          <RotateCcw className="w-3.5 h-3.5 text-blue-300" />
+          <span className="hidden sm:inline">Toàn cảnh Biên Hòa (cũ)</span>
         </button>
       </div>
 

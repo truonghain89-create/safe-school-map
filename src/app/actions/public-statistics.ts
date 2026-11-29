@@ -225,24 +225,17 @@ export async function getPublicStatisticsAction(
     const startISO = new Date(startDateObj.getTime() - 7 * 60 * 60 * 1000).toISOString();
     const endISO = new Date(endDateObj.getTime() - 7 * 60 * 60 * 1000).toISOString();
 
-    // 2. Lấy thông tin Trường học đang áp dụng (Bảo đảm kiểm tra quyền công khai public_map_approved)
+    // 2. Lấy thông tin phạm vi hoặc Trường học đang áp dụng (Mặc định toàn địa bàn Biên Hòa cũ)
     let schoolData = {
-      id: '00000000-0000-0000-0000-000000000001',
-      name: 'Trường THPT Tam Hiệp',
-      address: 'Đường Phạm Văn Thuận, Khu phố 4, Phường Tam Hiệp, TP. Biên Hòa (cũ), Tỉnh Đồng Nai',
-      isPilot: true,
+      id: 'all',
+      name: 'Toàn địa bàn TP. Biên Hòa (cũ)',
+      address: 'Toàn bộ 30 phường/xã thuộc địa bàn TP. Biên Hòa (cũ)',
+      isPilot: false,
     };
 
     const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.schoolId || '');
 
-    if (params.schoolId === 'all') {
-      schoolData = {
-        id: 'all',
-        name: 'Toàn địa bàn TP. Biên Hòa (cũ)',
-        address: 'Toàn bộ 30 phường/xã thuộc địa bàn TP. Biên Hòa (cũ)',
-        isPilot: false,
-      };
-    } else if (params.schoolId) {
+    if (params.schoolId && params.schoolId !== 'all') {
       let requestedSchool: {
         id: string;
         name: string;
@@ -292,24 +285,6 @@ export async function getPublicStatisticsAction(
         address: requestedSchool.address,
         isPilot: requestedSchool.status === 'pilot' || Boolean(requestedSchool.is_focal_point),
       };
-    } else {
-      // Mặc định: Chọn trường điểm trọng tâm đã được duyệt công khai
-      const { data: dbSchools } = await supabase
-        .from('schools')
-        .select('id, name, address, is_focal_point, status, public_map_approved')
-        .eq('public_map_approved', true)
-        .order('is_focal_point', { ascending: false })
-        .limit(1);
-
-      if (dbSchools && dbSchools.length > 0) {
-        const s = dbSchools[0];
-        schoolData = {
-          id: s.id,
-          name: s.name.replace(/\s*\(Thí điểm DEMO\)\s*/i, '').trim(),
-          address: s.address,
-          isPilot: s.status === 'pilot' || s.is_focal_point,
-        };
-      }
     }
 
     // 3. Thử gọi RPC nếu hàm rpc_get_public_statistics đã được nạp trên DB

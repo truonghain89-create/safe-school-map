@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/layout/AdminSidebar';
 import { useAuth } from '@/lib/context/AuthContext';
 import { LogOut, Menu } from 'lucide-react';
-import { TAM_HIEP_SCHOOL_GEO } from '@/lib/constants/geo';
 
 export default function AdminLayout({
   children,
@@ -73,14 +72,14 @@ export default function AdminLayout({
             </button>
 
             <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 tracking-wide uppercase shrink-0">
-              Thí điểm
+              Quản trị
             </span>
             <div className="min-w-0">
               <h1 className="text-xs font-bold text-navy-950 truncate max-w-[140px] sm:max-w-[220px] lg:max-w-none">
-                {TAM_HIEP_SCHOOL_GEO.name}
+                SAFE SCHOOL MAP – Đa trường học
               </h1>
               <p className="text-[10px] text-slate-500 truncate hidden lg:block">
-                Khu phố 4, P. Tam Hiệp, TP. Biên Hòa (cũ), Tỉnh Đồng Nai
+                Triển khai ban đầu: TP. Biên Hòa (cũ) &bull; Định hướng: TP. Đồng Nai
               </p>
             </div>
           </div>

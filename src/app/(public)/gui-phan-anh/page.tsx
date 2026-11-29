@@ -11,7 +11,8 @@ import { Alert, LoadingState, ErrorState } from '@/components/common/FeedbackSta
 import LocationPickerMap from '@/components/map/LocationPickerMap';
 import { submitReportAction, type SubmitReportResponse } from '@/app/actions/submit-report';
 import { ISSUE_TYPE_LABELS, type IssueType, type ReportScopeType } from '@/types';
-import { TAM_HIEP_SCHOOL_GEO } from '@/lib/constants/geo';
+import { BIEN_HOA_GEO } from '@/lib/constants/geo';
+import { BIEN_HOA_SCHOOLS_DATA } from '@/lib/constants/schools-bien-hoa';
 import {
   Car,
   Ban,
@@ -103,13 +104,16 @@ export default function SubmitReportPage() {
   const [selectedIssue, setSelectedIssue] = useState<IssueType>('traffic_jam');
   const [otherDescription, setOtherDescription] = useState('');
 
-  // Phạm vi phản ánh (Prompt 9.5 Multi-School)
+  // Phạm vi phản ánh (Multi-School)
   const [scopeType, setScopeType] = useState<ReportScopeType>('school_specific');
-  const [selectedSchoolId, setSelectedSchoolId] = useState<string>('00000000-0000-0000-0000-000000000001');
+  const [selectedSchoolId, setSelectedSchoolId] = useState<string>(BIEN_HOA_SCHOOLS_DATA[0]?.id || '');
 
-  // Vị trí (Mặc định tại ngã ba đường Phạm Văn Thuận trước cổng trường)
-  const [coordinates, setCoordinates] = useState({ lat: 10.94190, lng: 106.86185 });
-  const [locationName, setLocationName] = useState('Đoạn đường Phạm Văn Thuận ngay trước cổng Trường THPT Tam Hiệp');
+  // Vị trí (Mặc định tại trung tâm khu vực TP. Biên Hòa cũ)
+  const [coordinates, setCoordinates] = useState({
+    lat: BIEN_HOA_GEO.center.lat,
+    lng: BIEN_HOA_GEO.center.lng,
+  });
+  const [locationName, setLocationName] = useState('');
 
   // Thời gian
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
@@ -302,8 +306,12 @@ export default function SubmitReportPage() {
             {/* Thông tin tóm tắt */}
             <div className="border border-slate-200/90 rounded-xl divide-y divide-slate-100 text-xs">
               <div className="p-3 flex justify-between items-center">
-                <span className="text-slate-500">Trường học tiếp nhận:</span>
-                <span className="font-semibold text-slate-800">{TAM_HIEP_SCHOOL_GEO.name}</span>
+                <span className="text-slate-500">Đơn vị / Phạm vi tiếp nhận:</span>
+                <span className="font-semibold text-slate-800">
+                  {scopeType === 'school_specific'
+                    ? BIEN_HOA_SCHOOLS_DATA.find((s) => s.id === selectedSchoolId)?.name || 'Cơ sở giáo dục đã chọn'
+                    : 'Khu vực chung (TP. Biên Hòa cũ)'}
+                </span>
               </div>
               <div className="p-3 flex justify-between items-center">
                 <span className="text-slate-500">Loại vấn đề:</span>
@@ -566,11 +574,22 @@ export default function SubmitReportPage() {
                     <select
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-navy-950 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
                       value={selectedSchoolId}
-                      onChange={(e) => setSelectedSchoolId(e.target.value)}
+                      onChange={(e) => {
+                        const nextId = e.target.value;
+                        setSelectedSchoolId(nextId);
+                        const found = BIEN_HOA_SCHOOLS_DATA.find((s) => s.id === nextId);
+                        if (found) {
+                          setCoordinates({ lat: found.lat, lng: found.lng });
+                        }
+                      }}
                     >
-                      <option value="00000000-0000-0000-0000-000000000001">
-                        Trường THPT Tam Hiệp (Điểm thí điểm trọng tâm)
-                      </option>
+                      {BIEN_HOA_SCHOOLS_DATA.map((school) => (
+                        <option key={school.id} value={school.id}>
+                          {school.name}
+                          {school.campus_name ? ` (${school.campus_name})` : ''}
+                          {school.ward ? ` — P. ${school.ward}` : ''}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 )}
@@ -584,7 +603,7 @@ export default function SubmitReportPage() {
                     Vị trí xảy ra vấn đề
                   </h3>
                   <span className="text-[11px] text-slate-500">
-                    Phạm vi: TP. Biên Hòa (cũ) (Trọng tâm THPT Tam Hiệp)
+                    Phạm vi: Khu vực TP. Biên Hòa (cũ)
                   </span>
                 </div>
 

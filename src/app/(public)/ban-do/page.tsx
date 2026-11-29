@@ -223,7 +223,7 @@ export default function MapPage() {
                 Bản đồ số đa trường
               </span>
               <span className="text-xs text-slate-500 font-medium">
-                Phạm vi: Toàn địa bàn TP. Biên Hòa (cũ) (30 phường/xã)
+                Triển khai ban đầu: TP. Biên Hòa (cũ) &bull; Định hướng: TP. Đồng Nai
               </span>
               <span className="flex items-center gap-1 text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold">
                 <Database className="w-3 h-3" />
@@ -232,10 +232,10 @@ export default function MapPage() {
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
-              BẢN ĐỒ CỔNG TRƯỜNG AN TOÀN – TP. BIÊN HÒA
+              BẢN ĐỒ CỔNG TRƯỜNG AN TOÀN – BIÊN HÒA (CŨ)
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-              Không gian số trực quan tích hợp 2 lớp độc lập: Vị trí 73 cơ sở giáo dục (Tiểu học đến Đại học) và các điểm nguy cơ an toàn giao thông được xác minh thực tế.
+              Không gian số trực quan tích hợp 2 lớp độc lập trong phạm vi triển khai ban đầu (30 phường/xã Biên Hòa cũ), hướng tới mở rộng trên địa bàn TP. Đồng Nai.
             </p>
           </div>
 
@@ -609,11 +609,6 @@ export default function MapPage() {
                           }`}>
                             {s.school_type === 'private' ? 'Tư thục' : 'Công lập'}
                           </span>
-                          {s.is_focal_point && (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-600 text-white">
-                              Thí điểm
-                            </span>
-                          )}
                         </div>
 
                         <h4 className="font-bold text-navy-950 text-xs group-hover:text-blue-600 transition-colors leading-snug">

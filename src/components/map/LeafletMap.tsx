@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { BIEN_HOA_GEO, TAM_HIEP_SCHOOL_GEO, OSM_TILE_CONFIG } from '@/lib/constants/geo';
 import {
-  School as SchoolIcon,
   ZoomIn,
   ZoomOut,
   RotateCcw,
@@ -320,12 +319,12 @@ export default function LeafletMap({
           schoolEmoji = '🛠️';
         }
 
-        // Ký hiệu marker đồng nhất phong cách THPT Tam Hiệp (Navy-950, 2px white border, drop shadow, downward triangular pointer)
+        // Ký hiệu marker đồng nhất cho tất cả các trường học (Navy-950, 2px white border, drop shadow, downward triangular pointer)
         // Hỗ trợ co giãn tự động theo cấp độ zoom (map-zoom-far, map-zoom-mid, map-zoom-near)
         const schoolIcon = L.divIcon({
           className: `custom-school-marker-${school.id} school-marker-icon-wrapper`,
           html: `
-            <div class="school-marker-pin ${school.is_focal_point ? 'school-marker-focal' : ''}" style="
+            <div class="school-marker-pin" style="
               background-color: #0F172A;
               color: #FFFFFF;
               width: 36px;
@@ -603,15 +602,6 @@ export default function LeafletMap({
   }, [flyToLocation]);
 
   // Quick navigation handlers
-  const handleFlyToSchool = useCallback(() => {
-    if (!mapInstanceRef.current) return;
-    mapInstanceRef.current.flyTo(
-      [TAM_HIEP_SCHOOL_GEO.coordinates.lat, TAM_HIEP_SCHOOL_GEO.coordinates.lng],
-      TAM_HIEP_SCHOOL_GEO.detailZoom,
-      { duration: 1.2 }
-    );
-  }, []);
-
   const handleFlyToBienHoaOverview = useCallback(() => {
     if (!mapInstanceRef.current) return;
     const { south, west, north, east } = BIEN_HOA_GEO.bbox;
@@ -660,21 +650,11 @@ export default function LeafletMap({
         <div className="bg-white/95 backdrop-blur-md rounded-2xl p-1.5 shadow-md border border-slate-200/90 flex flex-col gap-1.5">
           <button
             type="button"
-            onClick={handleFlyToSchool}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-xs font-semibold shadow-xs transition-all duration-micro ease-emil-out active:scale-95"
-            title="Đưa bản đồ về vị trí Trường THPT Tam Hiệp"
-          >
-            <SchoolIcon className="w-4 h-4 text-blue-300" />
-            <span className="hidden sm:inline">Về THPT Tam Hiệp</span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleFlyToBienHoaOverview}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-all duration-micro ease-emil-out active:scale-95"
-            title="Xem toàn cảnh thành phố Biên Hòa (cũ)"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-xs font-semibold shadow-xs transition-all duration-micro ease-emil-out active:scale-95"
+            title="Xem toàn cảnh khu vực Biên Hòa (cũ)"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 text-blue-300" />
             <span className="hidden sm:inline">Toàn cảnh Biên Hòa (cũ)</span>
           </button>
 

@@ -118,7 +118,7 @@ export default function PublicStatisticsPage() {
             </div>
             <span className="text-slate-300 hidden sm:inline">&bull;</span>
             <span className="text-xs font-semibold text-slate-500">
-              Khu vực thành phố Biên Hòa (cũ)
+              Triển khai ban đầu: TP. Biên Hòa (cũ) &bull; Định hướng: TP. Đồng Nai
             </span>
           </div>
 
@@ -142,7 +142,7 @@ export default function PublicStatisticsPage() {
               <Building2 className="w-4 h-4 text-blue-600 shrink-0" />
             )}
             <span className="truncate">
-              {data?.school.name || (selectedSchoolId === 'all' ? 'Toàn địa bàn TP. Biên Hòa (cũ)' : 'Trường THPT Tam Hiệp')}
+              {data?.school.name || (selectedSchoolId === 'all' ? 'Toàn địa bàn TP. Biên Hòa (cũ)' : 'Trường học đã chọn')}
             </span>
           </div>
 
@@ -193,7 +193,7 @@ export default function PublicStatisticsPage() {
               Đang bật chế độ xem dữ liệu thử nghiệm (DEMO Mode)
             </strong>
             <p className="text-amber-800 text-[11px] leading-relaxed">
-              Các số liệu dưới đây được tổng hợp từ dữ liệu mẫu chuẩn M1 nhằm phục vụ kiểm thử tính năng và đánh giá trực quan bố cục biểu đồ. Dữ liệu này <strong>không phản ánh</strong> tình trạng an toàn giao thông thực tế của Trường THPT Tam Hiệp.
+              Các số liệu dưới đây được tổng hợp từ dữ liệu mẫu chuẩn M1 nhằm phục vụ kiểm thử tính năng và đánh giá trực quan bố cục biểu đồ. Dữ liệu này <strong>không phản ánh</strong> tình trạng an toàn giao thông thực tế của các trường học trong hệ thống.
             </p>
           </div>
         </div>
@@ -256,7 +256,7 @@ export default function PublicStatisticsPage() {
               <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <strong className="block font-bold text-navy-950">
-                  Giai đoạn khởi động tiếp nhận phản ánh thực tế (Trường THPT Tam Hiệp)
+                  Giai đoạn khởi động tiếp nhận phản ánh thực tế ({data.school.name})
                 </strong>
                 <p className="text-slate-600 text-[11px] leading-relaxed">
                   Hiện tại chưa có phản ánh thực tế nào hoàn tất quy trình thẩm định 5 bước trong khoảng thời gian đã chọn. Hệ thống tuân thủ nguyên tắc <strong>trung thực dữ liệu</strong>, không tự sinh số liệu giả. Bạn có thể bật <strong>&quot;Chế độ DEMO&quot;</strong> ở thanh công cụ phía trên để xem trước giao diện và bố cục các biểu đồ với dữ liệu mẫu chuẩn M1.

@@ -24,7 +24,7 @@ export default function TermsPage() {
           Điều khoản sử dụng dịch vụ
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
-          Dự thảo quy định nguyên tắc sử dụng nền tảng SAFE SCHOOL MAP tại Trường THPT Tam Hiệp, TP. Biên Hòa (cũ), Đồng Nai.
+          Dự thảo quy định nguyên tắc sử dụng nền tảng SAFE SCHOOL MAP — Triển khai ban đầu tại khu vực TP. Biên Hòa (cũ), định hướng phát triển tại TP. Đồng Nai.
         </p>
       </div>
 

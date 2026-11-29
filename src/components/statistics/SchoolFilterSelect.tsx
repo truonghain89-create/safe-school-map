@@ -35,8 +35,6 @@ export function SchoolFilterSelect({
     });
 
     BIEN_HOA_SCHOOLS_DATA.forEach((s) => {
-      // Bỏ qua THPT Tam Hiệp vì đã được đặt nổi bật ở nhóm Thí điểm
-      if (s.id === '00000000-0000-0000-0000-000000000001') return;
       const lvl = (s.education_level || 'unspecified') as string;
       if (!groups[lvl]) groups[lvl] = [];
       groups[lvl].push(s);
@@ -53,14 +51,6 @@ export function SchoolFilterSelect({
         address: 'Tổng hợp số liệu trên toàn bộ 30 phường/xã',
         levelLabel: 'Toàn đô thị',
         isAll: true,
-      };
-    }
-    if (selectedSchoolId === '00000000-0000-0000-0000-000000000001') {
-      return {
-        name: 'Trường THPT Tam Hiệp',
-        address: 'Khu phố 4, Đ. Phạm Văn Thuận, P. Tam Hiệp',
-        levelLabel: 'Cơ sở thí điểm M1',
-        isPilot: true,
       };
     }
     const found = BIEN_HOA_SCHOOLS_DATA.find((s) => s.id === selectedSchoolId);
@@ -123,13 +113,6 @@ export function SchoolFilterSelect({
           <option value="all">
             🌐 Toàn địa bàn TP. Biên Hòa (cũ) — Tổng hợp 30 phường/xã (86 trường)
           </option>
-
-          {/* Nhóm thí điểm trọng tâm */}
-          <optgroup label="⭐ CƠ SỞ THÍ ĐIỂM TRỌNG TÂM (M1)">
-            <option value="00000000-0000-0000-0000-000000000001">
-              🏫 Trường THPT Tam Hiệp (Thí điểm M1 — Phường Tam Hiệp)
-            </option>
-          </optgroup>
 
           {/* Nhóm theo từng cấp học */}
           {LEVEL_ORDER.map((lvl) => {

@@ -5,7 +5,7 @@ import { AuthProvider } from '@/lib/context/AuthContext';
 
 export const metadata: Metadata = {
   title: 'SAFE SCHOOL MAP – CỔNG TRƯỜNG AN TOÀN',
-  description: 'Hệ thống tiếp nhận, xác minh và tổng hợp phản ánh giao thông khu vực trường học',
+  description: 'Nền tảng tiếp nhận, xác minh và tổng hợp thông tin an toàn giao thông khu vực cổng trường. Định hướng phát triển tại TP. Đồng Nai, triển khai ban đầu tại khu vực Biên Hòa (cũ).',
   icons: {
     icon: '/icon.png',
     shortcut: '/favicon.ico',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'SAFE SCHOOL MAP – CỔNG TRƯỜNG AN TOÀN',
-    description: 'Hệ thống tiếp nhận, xác minh và tổng hợp phản ánh giao thông khu vực trường học tại TP. Biên Hòa (cũ)',
+    description: 'Nền tảng theo dõi, tiếp nhận và xác minh an toàn giao thông cổng trường — Triển khai ban đầu tại khu vực TP. Biên Hòa (cũ), định hướng mở rộng TP. Đồng Nai.',
     images: ['/logo.png'],
   },
 };

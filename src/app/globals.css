@@ -448,11 +448,7 @@ body {
   z-index: 1000 !important;
 }
 
-/* Trường trọng tâm thí điểm nổi bật */
-.school-marker-focal {
-  border-color: #F87171 !important;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.4), 0 8px 14px -2px rgba(15, 23, 42, 0.5) !important;
-}
+/* Đồng nhất kiểu dáng marker trường học */
 
 /* =========================================================================
    ACCESSIBILITY: PREFERS-REDUCED-MOTION

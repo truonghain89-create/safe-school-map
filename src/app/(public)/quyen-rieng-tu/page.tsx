@@ -15,7 +15,6 @@ import {
   ArrowUpRight,
   UserX,
 } from 'lucide-react';
-import { TAM_HIEP_SCHOOL_GEO } from '@/lib/constants/geo';
 
 export default function PrivacyPolicyPage() {
   return (
@@ -180,13 +179,10 @@ export default function PrivacyPolicyPage() {
               <div className="flex items-start gap-2.5 border-t border-slate-200 pt-2.5">
                 <MapPin className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-semibold block">Tiếp nhận trực tiếp tại đơn vị thí điểm:</span>
+                  <span className="font-semibold block">Tiếp nhận qua Tổ An toàn các trường trong hệ thống:</span>
                   <span className="text-slate-700">
-                    Bộ phận Tiếp công dân & Quản lý An toàn – <strong>{TAM_HIEP_SCHOOL_GEO.name}</strong>
+                    Ban Quản trị SAFE SCHOOL MAP &amp; Bộ phận Tiếp nhận tại các trường học thuộc khu vực triển khai (TP. Biên Hòa cũ).
                   </span>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    {TAM_HIEP_SCHOOL_GEO.address}
-                  </p>
                 </div>
               </div>
             </div>

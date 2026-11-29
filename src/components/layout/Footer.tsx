@@ -22,9 +22,9 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-slate-400">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-slate-300">Dự án thí điểm an toàn học đường</span>
+            <span className="font-semibold text-slate-300">Nền tảng an toàn học đường đa trường</span>
             <span className="text-slate-600 hidden sm:inline">&bull;</span>
-            <span className="hidden sm:inline">Phạm vi địa bàn thành phố Biên Hòa (cũ)</span>
+            <span className="hidden sm:inline">Triển khai ban đầu: TP. Biên Hòa (cũ) &bull; Định hướng: TP. Đồng Nai</span>
           </div>
 
           <div className="flex items-center gap-4 text-[11px] text-slate-400">
@@ -70,16 +70,13 @@ export function Footer() {
             <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 space-y-2 max-w-sm shadow-xs">
               <div className="flex items-center gap-2 text-blue-400 font-bold">
                 <MapPin className="w-4 h-4 shrink-0 text-blue-400" />
-                <span>Trường THPT Tam Hiệp (Điểm thí điểm trọng tâm)</span>
+                <span>Phạm vi địa lý &amp; Định hướng phát triển</span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Đường Phạm Văn Thuận, Khu phố 4, Phường Tam Hiệp, Thành phố Biên Hòa (cũ), Tỉnh Đồng Nai.
-              </p>
-              <div className="pt-1 text-[10px] text-slate-400 font-mono flex items-center gap-2">
-                <span>Tọa độ: 10.9414°B, 106.8614°Đ</span>
-                <span>&bull;</span>
-                <span>OSM ID: 7154127</span>
-              </div>
+              <ul className="text-[11px] text-slate-400 leading-relaxed space-y-1">
+                <li><strong className="text-slate-200">Định hướng phát triển:</strong> TP. Đồng Nai (theo ĐVHC mới)</li>
+                <li><strong className="text-slate-200">Triển khai ban đầu:</strong> Khu vực TP. Biên Hòa (cũ)</li>
+                <li><strong className="text-slate-200">Khảo sát ban đầu:</strong> Trường THPT Tam Hiệp</li>
+              </ul>
             </div>
           </div>
 
@@ -193,7 +190,7 @@ export function Footer() {
           <div className="flex items-center gap-3 text-[11px] text-slate-400">
             <span>Dữ liệu bản đồ &copy; OpenStreetMap contributors</span>
             <span>&bull;</span>
-            <span className="text-blue-400 font-semibold">TP. Biên Hòa (cũ), Đồng Nai</span>
+            <span className="text-blue-400 font-semibold">Biên Hòa (cũ) &rarr; TP. Đồng Nai</span>
           </div>
         </div>
       </div>

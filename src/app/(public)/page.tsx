@@ -49,7 +49,7 @@ export default function HomePage() {
               {/* Badge Định vị (Stagger 1: 0ms) */}
               <div className="animate-hero-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-300 text-xs font-semibold tracking-wide hover:border-blue-400/50 transition-colors">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Nền tảng Thí điểm An toàn Giao thông Cổng trường</span>
+                <span>Nền tảng Đa trường học – An toàn Giao thông Cổng trường</span>
               </div>
 
               {/* Tiêu đề chính (Stagger 2: 120ms) */}
@@ -62,7 +62,7 @@ export default function HomePage() {
 
               {/* Giới thiệu nền tảng (Stagger 3: 240ms) */}
               <p className="animate-hero-3 text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Nền tảng tiếp nhận và tổng hợp phản ánh về những vấn đề giao thông quanh trường học, góp phần xây dựng môi trường đến trường an toàn hơn.
+                SAFE SCHOOL MAP hướng đến hỗ trợ theo dõi, tiếp nhận, xác minh và tổng hợp thông tin an toàn giao thông khu vực cổng trường trên phạm vi thành phố Đồng Nai. Trong giai đoạn triển khai ban đầu, dự án tập trung nghiên cứu và khảo sát tại khu vực Biên Hòa (cũ).
               </p>
 
               {/* Khung hành động chính CTAs (Stagger 4: 360ms) */}
@@ -89,15 +89,15 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              {/* Thông tin trường thí điểm trọng tâm */}
+              {/* Thông tin phạm vi địa lý & định hướng */}
               <div className="animate-hero-4 pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-300">
                 <div className="flex items-center gap-2 p-2 px-3 rounded-xl bg-slate-900/90 border border-slate-800 transition-all duration-micro hover:border-slate-700 hover:scale-[1.02]">
                   <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                  <span>Trường trọng tâm thí điểm: <strong className="text-white">THPT Tam Hiệp</strong></span>
+                  <span>Định hướng phát triển: <strong className="text-white">TP. Đồng Nai (ĐVHC mới)</strong></span>
                 </div>
                 <div className="flex items-center gap-2 p-2 px-3 rounded-xl bg-slate-900/90 border border-slate-800 transition-all duration-micro hover:border-slate-700 hover:scale-[1.02]">
                   <School className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Phạm vi nghiên cứu: <strong className="text-white">TP. Biên Hòa (cũ)</strong></span>
+                  <span>Triển khai ban đầu: <strong className="text-white">Khu vực TP. Biên Hòa (cũ)</strong></span>
                 </div>
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: TRƯỜNG THÍ ĐIỂM TRỌNG TÂM (Trường THPT Tam Hiệp)
+          SECTION 3: PHẠM VI ĐỊA LÝ & LỘ TRÌNH MỞ RỘNG
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
         <ScrollReveal>
@@ -195,28 +195,28 @@ export default function HomePage() {
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-400/30">
                   <School className="w-3.5 h-3.5 text-blue-400" />
-                  <span>ĐỊA ĐIỂM THÍ ĐIỂM GIAI ĐOẠN ĐẦU</span>
+                  <span>PHẠM VI ĐỊA LÝ &amp; ĐỊNH HƯỚNG PHÁT TRIỂN</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                  Trường THPT Tam Hiệp, TP. Biên Hòa (cũ)
+                  Triển khai ban đầu tại Biên Hòa (cũ), hướng tới TP. Đồng Nai
                 </h2>
 
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Tọa lạc trên trục giao thông huyết mạch đường Phạm Văn Thuận với lưu lượng phương tiện đông đúc, Trường THPT Tam Hiệp được lựa chọn làm địa bàn trọng tâm khảo sát để hoàn thiện mô hình công nghệ trước khi mở rộng.
+                  SAFE SCHOOL MAP được thiết kế cho mạng lưới nhiều trường học trên địa bàn thành phố Đồng Nai theo đơn vị hành chính mới. Trong giai đoạn đầu, dự án tập trung khảo sát và thu thập dữ liệu tại khu vực Biên Hòa (cũ) để làm nền tảng hoàn thiện quy trình trước khi mở rộng. Trường THPT Tam Hiệp là địa điểm khảo sát đầu tiên phục vụ thử nghiệm mô hình.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
                   <div className="block-inset-dark p-4 rounded-xl border border-slate-700/80 space-y-1.5 transition-all hover:border-slate-500 hover:scale-[1.01]">
-                    <span className="text-[11px] text-slate-400 block font-semibold">Khung giờ cao điểm sáng</span>
-                    <span className="font-bold text-white text-sm">06:45 – 07:15</span>
-                    <span className="text-[11px] text-slate-400 block">Thời điểm phụ huynh dừng đỗ đưa học sinh vào cổng</span>
+                    <span className="text-[11px] text-slate-400 block font-semibold">Định hướng phát triển</span>
+                    <span className="font-bold text-white text-sm">TP. Đồng Nai (ĐVHC mới)</span>
+                    <span className="text-[11px] text-slate-400 block">Hướng tới phục vụ đa trường học trên toàn địa bàn thành phố</span>
                   </div>
 
                   <div className="block-inset-dark p-4 rounded-xl border border-slate-700/80 space-y-1.5 transition-all hover:border-slate-500 hover:scale-[1.01]">
-                    <span className="text-[11px] text-slate-400 block font-semibold">Khung giờ cao điểm chiều</span>
-                    <span className="font-bold text-white text-sm">16:45 – 17:30</span>
-                    <span className="text-[11px] text-slate-400 block">Giao cắt giữa giờ tan trường và lưu lượng xe lưu thông</span>
+                    <span className="text-[11px] text-slate-400 block font-semibold">Phạm vi triển khai ban đầu</span>
+                    <span className="font-bold text-white text-sm">Khu vực Biên Hòa (cũ)</span>
+                    <span className="text-[11px] text-slate-400 block">Nghiên cứu và tổng hợp dữ liệu trường học tại 30 phường/xã</span>
                   </div>
                 </div>
               </div>
@@ -224,25 +224,25 @@ export default function HomePage() {
               <div className="lg:col-span-5 space-y-3">
                 <div className="block-inset-dark p-5 rounded-2xl border border-slate-700/80 space-y-3.5 shadow-md">
                   <span className="text-xs font-bold text-blue-400 uppercase tracking-wider block">
-                    Thông số địa lý & Phạm vi
+                    Phân định 3 phạm vi dự án
                   </span>
-                  <ul className="text-xs text-slate-300 space-y-2">
-                    <li className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                      <span><strong>Địa chỉ:</strong> Đ. Phạm Văn Thuận, KP. 4, P. Tam Hiệp, Đồng Nai</span>
-                    </li>
+                  <ul className="text-xs text-slate-300 space-y-2.5">
                     <li className="flex items-start gap-2">
                       <Compass className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Tọa độ tâm trường:</strong> 10.9414°B, 106.8614°Đ</span>
+                      <span><strong>Định hướng phát triển:</strong> Thành phố Đồng Nai theo đơn vị hành chính mới.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Layers className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                      <span><strong>Bán kính khảo sát:</strong> 300m – 500m xung quanh cổng trường</span>
+                      <span><strong>Triển khai ban đầu:</strong> Khu vực thành phố Biên Hòa trước sắp xếp hành chính (Biên Hòa cũ).</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <span><strong>Khảo sát ban đầu:</strong> Trường THPT Tam Hiệp (địa điểm thử nghiệm quy trình đầu tiên).</span>
                     </li>
                   </ul>
 
                   <div className="pt-2 border-t border-slate-700 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">Xem vị trí trên bản đồ</span>
+                    <span className="text-[11px] text-slate-400">Xem mạng lưới trường học</span>
                     <Button
                       href="/ban-do"
                       variant="outline"
@@ -333,14 +333,14 @@ export default function HomePage() {
               </div>
               <div className="space-y-1">
                 <span className="text-xs font-semibold text-slate-500 block uppercase tracking-wider">
-                  Khu vực đang theo dõi
+                  Phạm vi triển khai ban đầu
                 </span>
-                <div className="text-2xl sm:text-3xl font-extrabold text-navy-950">
-                  1 trường
+                <div className="text-xl sm:text-2xl font-extrabold text-navy-950">
+                  Biên Hòa (cũ)
                 </div>
               </div>
               <span className="text-[11px] text-blue-600 font-semibold block pt-1 border-t border-slate-100 w-full">
-                THPT Tam Hiệp (Đồng Nai)
+                Định hướng: TP. Đồng Nai
               </span>
             </div>
           </div>

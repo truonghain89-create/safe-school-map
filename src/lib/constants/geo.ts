@@ -1,6 +1,6 @@
 /**
  * SAFE SCHOOL MAP – CỔNG TRƯỜNG AN TOÀN
- * Hằng số địa lý & Cấu hình bản đồ Biên Hòa và Trường THPT Tam Hiệp
+ * Hằng số địa lý & Cấu hình bản đồ khu vực TP. Biên Hòa (cũ)
  */
 
 // 1. Tọa độ trung tâm và khung giới hạn thành phố Biên Hòa cũ (Theo OSM Relation 7154127)
@@ -24,7 +24,7 @@ export const BIEN_HOA_GEO = {
   relationSource: 'OpenStreetMap Administrative Boundary Level 6',
 };
 
-// 2. Thông tin trường trọng tâm: Trường THPT Tam Hiệp, Đồng Nai
+// 2. Dữ liệu tham chiếu địa điểm khảo sát ban đầu: Trường THPT Tam Hiệp, Đồng Nai
 export const TAM_HIEP_SCHOOL_GEO = {
   id: 'school-tam-hiep-pilot',
   name: 'Trường THPT Tam Hiệp',
@@ -36,7 +36,6 @@ export const TAM_HIEP_SCHOOL_GEO = {
   detailZoom: 16,
   verificationSource: 'Dữ liệu OpenStreetMap / Wikimapia / Địa danh trường học Đồng Nai',
   status: 'pilot' as const,
-  // Trạng thái công khai bản đồ: chờ quyết định chính thức từ ban giám hiệu
   publicMapApproved: false,
 };
 

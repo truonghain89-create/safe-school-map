@@ -213,8 +213,8 @@ export function Header() {
             </Link>
 
             <div className="px-2 pt-1 text-[11px] text-slate-500 flex items-center justify-between">
-              <span>Thí điểm: THPT Tam Hiệp</span>
-              <span>TP. Biên Hòa (cũ)</span>
+              <span>Triển khai ban đầu: TP. Biên Hòa (cũ)</span>
+              <span>Định hướng: TP. Đồng Nai</span>
             </div>
           </div>
         </div>
