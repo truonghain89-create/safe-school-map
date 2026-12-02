@@ -366,7 +366,7 @@ export default function MapPage() {
               </button>
             </div>
 
-            {/* Nút Chế độ DEMO nổi bật */}
+            {/* Nút Chế độ DEMO nổi bật (Biểu tượng biển báo tam giác chuẩn, không emoji) */}
             <div className="flex items-center gap-2.5 self-start sm:self-auto">
               <button
                 type="button"
@@ -375,23 +375,27 @@ export default function MapPage() {
                 onClick={() => setFilter({ ...filter, includeDemo: !filter.includeDemo })}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all duration-micro active:scale-95 ${
                   filter.includeDemo
-                    ? 'bg-violet-600 text-white border-violet-700 shadow-xs ring-2 ring-violet-500/20'
+                    ? 'bg-navy-950 text-white border-navy-900 shadow-xs ring-2 ring-amber-400/30'
                     : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
                 }`}
-                title="Bật/Tắt hiển thị 6 tình huống mô phỏng DEMO trên bản đồ"
+                title="Bật/Tắt hiển thị 6 biển báo mô phỏng DEMO trên bản đồ"
               >
-                <span>🧪</span>
+                <svg width="16" height="15" viewBox="0 0 36 32" fill="none" className="shrink-0">
+                  <path d="M16.27 2.4a2 2 0 0 1 3.46 0l13.5 23.4A2 2 0 0 1 31.5 28.8H4.5a2 2 0 0 1-1.73-3l13.5-23.4z" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.6"/>
+                  <path d="M18 6.5L29 25.5H7L18 6.5z" fill="#FEF3C7"/>
+                  <path d="M18 13v6m0 3v.5" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round"/>
+                </svg>
                 <span>Chế độ DEMO</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${
-                    filter.includeDemo ? 'bg-amber-300 text-navy-950' : 'bg-slate-200 text-slate-600'
+                    filter.includeDemo ? 'bg-amber-400 text-navy-950' : 'bg-slate-200 text-slate-600'
                   }`}
                 >
                   {filter.includeDemo ? 'BẬT' : 'TẮT'}
                 </span>
               </button>
               {filter.includeDemo && (
-                <span className="hidden xl:inline text-[11px] font-medium text-violet-700">
+                <span className="hidden xl:inline text-[11px] font-medium text-slate-600">
                   Đang hiển thị dữ liệu mô phỏng
                 </span>
               )}
@@ -399,13 +403,13 @@ export default function MapPage() {
           </div>
 
           {filter.includeDemo && (
-            <div className="mb-3 px-3 py-2 rounded-xl bg-violet-50 border border-violet-200/80 text-[11px] text-violet-900 flex items-center justify-between gap-2">
+            <div className="mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/90 text-[11px] text-amber-950 flex items-center justify-between gap-2">
               <span>
-                <strong>Chế độ DEMO đang bật:</strong> Đang hiển thị 6 tình huống mô phỏng tại các trường thuộc Biên Hòa (cũ) để minh họa quy trình. Đây không phải sự cố thực tế đã xác minh.
+                <strong>Chế độ DEMO đang bật:</strong> Đang hiển thị 6 biển báo mô phỏng tại các trường thuộc Biên Hòa (cũ) để minh họa quy trình. Đây không phải sự cố thực tế đã xác minh.
               </span>
               <Link
                 href="/thong-ke"
-                className="shrink-0 font-bold text-violet-700 hover:underline"
+                className="shrink-0 font-bold text-blue-700 hover:underline"
               >
                 Xem thống kê DEMO &rarr;
               </Link>
@@ -748,15 +752,19 @@ export default function MapPage() {
             </div>
           </div>
 
-          {/* Ký hiệu 5: Tình huống DEMO mô phỏng */}
-          <div className="flex items-start gap-3 p-3 rounded-xl bg-violet-50/70 border border-violet-200">
-            <div className="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-xs text-sm border border-amber-300">
-              🧪
+          {/* Ký hiệu 5: Biển báo DEMO mô phỏng */}
+          <div className="flex items-start gap-3 p-3 rounded-xl bg-amber-50/50 border border-amber-200">
+            <div className="w-8 h-8 rounded-lg bg-white border border-amber-200 flex items-center justify-center shrink-0 shadow-xs">
+              <svg width="22" height="20" viewBox="0 0 36 32" fill="none">
+                <path d="M16.27 2.4a2 2 0 0 1 3.46 0l13.5 23.4A2 2 0 0 1 31.5 28.8H4.5a2 2 0 0 1-1.73-3l13.5-23.4z" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5"/>
+                <path d="M18 6.5L29 25.5H7L18 6.5z" fill="#FEF3C7"/>
+                <path d="M18 13v6m0 3v.5" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round"/>
+              </svg>
             </div>
             <div className="space-y-0.5">
-              <strong className="text-violet-950 block">Tình huống DEMO</strong>
-              <p className="text-violet-800 text-[11px] leading-relaxed">
-                Huy hiệu Tím viền nét đứt + nhãn DEMO: Tình huống mô phỏng trình diễn, không phải sự cố thực tế.
+              <strong className="text-navy-950 block">Biển báo DEMO</strong>
+              <p className="text-slate-600 text-[11px] leading-relaxed">
+                Biển báo tam giác cảnh báo + nhãn DEMO: Tình huống mô phỏng trình diễn, không phải sự cố thực tế.
               </p>
             </div>
           </div>

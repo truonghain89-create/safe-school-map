@@ -48,6 +48,40 @@ function formatPopupDate(dateStr?: string | null): string | null {
   return `${hours}:${minutes} ${day}/${month}/${year}`;
 }
 
+/** Tạo SVG biển báo giao thông cảnh báo tam giác sắc nét cho marker DEMO (không dùng emoji) */
+function getDemoRoadSignSvg(issueType?: string): string {
+  let innerPath = '<path d="M18 12v7m0 3.5v.5" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>';
+  if (issueType === 'traffic_jam') {
+    // Biểu tượng phương tiện ùn tắc
+    innerPath =
+      '<rect x="11.5" y="15" width="13" height="6" rx="1.5" fill="#0F172A"/><path d="M13 15l1.5-3h7l1.5 3" fill="#0F172A"/><circle cx="14" cy="22" r="1.4" fill="#0F172A"/><circle cx="22" cy="22" r="1.4" fill="#0F172A"/>';
+  } else if (issueType === 'illegal_parking') {
+    // Chữ P dừng đỗ
+    innerPath =
+      '<path d="M15 23V12.5h4a3 3 0 0 1 0 6h-4" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="13" y1="22.5" x2="23" y2="12.5" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>';
+  } else if (issueType === 'unsafe_crossing') {
+    // Người đi bộ sang đường
+    innerPath =
+      '<circle cx="18" cy="11.5" r="1.6" fill="#0F172A"/><path d="M18 13.8v4l-2.5 4.2m2.5-4.2l2.5 4.2m-4-3l3-1.2 2 1.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  } else if (issueType === 'blind_spot') {
+    // Khuất tầm nhìn
+    innerPath =
+      '<path d="M10.5 18.5s3-4.2 7.5-4.2 7.5 4.2 7.5 4.2-3 4.2-7.5 4.2-7.5-4.2-7.5-4.2z" stroke="#0F172A" stroke-width="1.7" fill="none"/><circle cx="18" cy="18.5" r="1.8" fill="#0F172A"/>';
+  } else if (issueType === 'collision_risk') {
+    // Nguy cơ va chạm
+    innerPath =
+      '<path d="M18 11.5l1.8 4.2 4.2-.8-2.6 3.4 2.6 3.2-4.2-.7-1.8 3.7-1.8-3.7-4.2.7 2.6-3.2-2.6-3.4 4.2.8z" fill="#0F172A"/>';
+  }
+
+  return `
+    <svg width="36" height="32" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 3px 5px rgba(15,23,42,0.35));">
+      <path d="M16.27 2.4a2 2 0 0 1 3.46 0l13.5 23.4A2 2 0 0 1 31.5 28.8H4.5a2 2 0 0 1-1.73-3l13.5-23.4z" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"/>
+      <path d="M18 6.2L29.2 25.6H6.8L18 6.2z" fill="#FEF3C7"/>
+      ${innerPath}
+    </svg>
+  `;
+}
+
 export default function LeafletMap({
   hotspots = [],
   selectedHotspotId = null,
@@ -453,25 +487,40 @@ export default function LeafletMap({
           shapeRadius = '50%'; // Khiên tròn
         }
 
-        // Hiệu ứng nổi bật nhẹ khi marker được chọn
         const selectedGlow = isSelected
           ? 'box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45), 0 8px 16px -2px rgba(0, 0, 0, 0.35); transform: scale(1.12); z-index: 1000;'
           : 'box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);';
 
         const demoTagHtml = hotspot.is_demo
-          ? `<span style="position:absolute; top:-8px; right:-10px; background:#F59E0B; color:#0F172A; font-size:8px; font-weight:800; padding:1px 4px; border-radius:4px; border:1px solid #FFFFFF; line-height:1.1; letter-spacing:0.02em;">DEMO</span>`
+          ? `<span style="position:absolute; top:-7px; right:-8px; background:#0F172A; color:#FDE68A; font-size:8px; font-weight:800; padding:1px 4px; border-radius:4px; border:1px solid #FFFFFF; line-height:1.1; letter-spacing:0.03em;">DEMO</span>`
           : '';
 
-        const customHotspotIcon = L.divIcon({
-          className: `custom-hotspot-marker-${hotspot.hotspot_id} hotspot-marker-icon-wrapper`,
-          html: `
+        const markerHtml = hotspot.is_demo
+          ? `
+            <div class="hotspot-marker-pin" style="
+              position: relative;
+              width: 36px;
+              height: 32px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              transform-origin: bottom center;
+              transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+              ${isSelected ? 'transform: scale(1.14); z-index: 1000;' : ''}
+            " title="[DEMO] ${hotspot.hotspot_name}">
+              ${demoTagHtml}
+              ${getDemoRoadSignSvg(hotspot.issue_type)}
+            </div>
+          `
+          : `
             <div class="hotspot-marker-pin" style="
               background-color: ${bgHex};
               color: #FFFFFF;
               width: 32px;
               height: 32px;
               border-radius: ${shapeRadius};
-              border: ${hotspot.is_demo ? '2px dashed #FDE68A' : '2px solid #FFFFFF'};
+              border: 2px solid #FFFFFF;
               display: flex;
               align-items: center;
               justify-content: center;
@@ -481,8 +530,7 @@ export default function LeafletMap({
               transform-origin: bottom center;
               transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
               ${selectedGlow}
-            " title="${hotspot.is_demo ? '[DEMO] ' : ''}${hotspot.hotspot_name}">
-              ${demoTagHtml}
+            " title="${hotspot.hotspot_name}">
               ${iconSymbol}
               <div class="hotspot-marker-pointer" style="
                 position: absolute;
@@ -496,10 +544,14 @@ export default function LeafletMap({
                 border-top: 6px solid ${bgHex};
               "></div>
             </div>
-          `,
-          iconSize: [32, 38],
-          iconAnchor: [16, 38],
-          popupAnchor: [0, -38],
+          `;
+
+        const customHotspotIcon = L.divIcon({
+          className: `custom-hotspot-marker-${hotspot.hotspot_id} hotspot-marker-icon-wrapper`,
+          html: markerHtml,
+          iconSize: hotspot.is_demo ? [36, 32] : [32, 38],
+          iconAnchor: hotspot.is_demo ? [18, 30] : [16, 38],
+          popupAnchor: [0, -34],
         });
 
         // Đặt marker tại tọa độ công khai trên tuyến đường
@@ -768,10 +820,12 @@ export default function LeafletMap({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-md bg-violet-600 border border-amber-300 text-white flex items-center justify-center text-[10px]">
-              🧪
-            </div>
-            <span className="font-semibold text-violet-800">Tình huống DEMO (Mô phỏng)</span>
+            <svg width="20" height="18" viewBox="0 0 36 32" fill="none" className="shrink-0">
+              <path d="M16.27 2.4a2 2 0 0 1 3.46 0l13.5 23.4A2 2 0 0 1 31.5 28.8H4.5a2 2 0 0 1-1.73-3l13.5-23.4z" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5"/>
+              <path d="M18 6.5L29 25.5H7L18 6.5z" fill="#FEF3C7"/>
+              <path d="M18 13v6m0 3v.5" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round"/>
+            </svg>
+            <span className="font-semibold text-rose-800">Biển báo DEMO (Mô phỏng)</span>
           </div>
 
           <div className="flex items-center gap-2">

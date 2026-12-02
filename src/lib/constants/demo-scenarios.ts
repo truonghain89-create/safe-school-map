@@ -122,13 +122,24 @@ export const DEMO_SCENARIOS: DemoScenarioItem[] = [
 
 const SCHOOL_LOOKUP = new Map(BIEN_HOA_SCHOOLS_DATA.map((s) => [s.id, s]));
 
+/** Tạo mốc thời gian ISO khớp đúng khung giờ mô phỏng (theo giờ VN UTC+7) để biểu đồ thời gian trong ngày đồng bộ 1-1 */
+function buildOccurredAtForWindow(daysAgo: number, timeWindow: string): string {
+  const match = timeWindow.match(/(\d{1,2}):(\d{2})/);
+  const vnHour = match ? Number(match[1]) : 7;
+  const vnMinute = match ? Number(match[2]) : 0;
+
+  const d = new Date(Date.now() - daysAgo * 86400000);
+  // Quy đổi sang UTC (VN = UTC+7)
+  d.setUTCHours(vnHour - 7, vnMinute, 0, 0);
+  return d.toISOString();
+}
+
 /** Chuyển đổi DEMO_SCENARIOS sang định dạng PublicHotspot dùng chung cho Bản đồ & Danh sách */
 export function getDemoPublicHotspots(): PublicHotspot[] {
-  const now = Date.now();
   return DEMO_SCENARIOS.map((item) => {
     const school = SCHOOL_LOOKUP.get(item.school_id);
-    const occurredAt = new Date(now - item.days_ago * 86400000).toISOString();
-    const publishedAt = new Date(now - Math.max(1, item.days_ago - 1) * 86400000).toISOString();
+    const occurredAt = buildOccurredAtForWindow(item.days_ago, item.time_window);
+    const publishedAt = new Date(new Date(occurredAt).getTime() + 12 * 3600000).toISOString();
 
     return {
       hotspot_id: item.hotspot_id,
@@ -156,10 +167,9 @@ export function getDemoPublicHotspots(): PublicHotspot[] {
 
 /** Dữ liệu Reports mô phỏng tương ứng 1-1 với DEMO_SCENARIOS cho Trang Thống kê */
 export function getDemoReportsForStats() {
-  const now = Date.now();
   return DEMO_SCENARIOS.map((item) => {
-    const occurredAt = new Date(now - item.days_ago * 86400000).toISOString();
-    const reviewedAt = new Date(now - Math.max(1, item.days_ago - 1) * 86400000).toISOString();
+    const occurredAt = buildOccurredAtForWindow(item.days_ago, item.time_window);
+    const reviewedAt = new Date(new Date(occurredAt).getTime() + 12 * 3600000).toISOString();
     return {
       id: item.hotspot_id,
       school_id: item.school_id,

@@ -47,8 +47,9 @@ export async function getPublicHotspots(): Promise<HotspotsQueryResult> {
     }
 
     const dbRows = (data as PublicHotspot[]) || [];
-    const existingIds = new Set(dbRows.map((r) => r.hotspot_id));
-    const merged = [...dbRows, ...demoHotspots.filter((d) => !existingIds.has(d.hotspot_id))];
+    // Chỉ giữ lại dữ liệu thực tế (is_demo = false) từ Supabase; toàn bộ dữ liệu DEMO lấy từ nguồn duy nhất DEMO_SCENARIOS
+    const realDbRows = dbRows.filter((r) => !r.is_demo);
+    const merged = [...realDbRows, ...demoHotspots];
 
     return {
       data: merged,
