@@ -6,6 +6,7 @@
 import { createClient } from '@/lib/supabase/client';
 import type { PublicHotspot, School } from '@/types';
 import { BIEN_HOA_SCHOOLS_DATA, getVerifiedBienHoaSchools } from '@/lib/constants/schools-bien-hoa';
+import { getDemoPublicHotspots } from '@/lib/constants/demo-scenarios';
 
 export interface HotspotsQueryResult {
   data: PublicHotspot[];
@@ -22,10 +23,11 @@ export interface SchoolsQueryResult {
  * Đảm bảo: View này đã lọc tự động 5 điều kiện tiên quyết ở mức Database.
  */
 export async function getPublicHotspots(): Promise<HotspotsQueryResult> {
+  const demoHotspots = getDemoPublicHotspots();
   const supabase = createClient();
   if (!supabase) {
     return {
-      data: [],
+      data: demoHotspots,
       error: 'Chưa cấu hình thông tin kết nối Supabase (NEXT_PUBLIC_SUPABASE_URL).',
     };
   }
@@ -39,20 +41,24 @@ export async function getPublicHotspots(): Promise<HotspotsQueryResult> {
     if (error) {
       console.error('[getPublicHotspots] Lỗi Supabase:', error.message);
       return {
-        data: [],
+        data: demoHotspots,
         error: error.message,
       };
     }
 
+    const dbRows = (data as PublicHotspot[]) || [];
+    const existingIds = new Set(dbRows.map((r) => r.hotspot_id));
+    const merged = [...dbRows, ...demoHotspots.filter((d) => !existingIds.has(d.hotspot_id))];
+
     return {
-      data: (data as PublicHotspot[]) || [],
+      data: merged,
       error: null,
     };
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Lỗi không xác định khi tải dữ liệu.';
     console.error('[getPublicHotspots] Exception:', message);
     return {
-      data: [],
+      data: demoHotspots,
       error: message,
     };
   }

@@ -3,6 +3,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { IssueType, ProcessingStatus } from '@/types';
 import { BIEN_HOA_SCHOOLS_DATA } from '@/lib/constants/schools-bien-hoa';
+import { getDemoPublicHotspots, getDemoReportsForStats } from '@/lib/constants/demo-scenarios';
 
 export type TimePreset = '7d' | '30d' | '90d' | 'custom';
 export type GroupByInterval = 'day' | 'week' | 'month';
@@ -91,53 +92,7 @@ export interface PublicStatisticsResponse {
   error?: string;
 }
 
-// Dữ liệu mẫu chuẩn M1 dành riêng cho chế độ DEMO khi chưa có kết nối database trực tiếp
-const CANONICAL_DEMO_REPORTS = [
-  {
-    id: '00000000-0000-0000-0000-000000000201',
-    school_id: '00000000-0000-0000-0000-000000000001',
-    issue_type: 'traffic_jam' as IssueType,
-    occurred_at: new Date(Date.now() - 3 * 86400000).toISOString(),
-    reviewed_at: new Date(Date.now() - 2 * 86400000).toISOString(),
-    time_window: '16:30 - 17:30',
-    verification_status: 'verified',
-    is_demo: true,
-    is_hidden: false,
-  },
-  {
-    id: '00000000-0000-0000-0000-000000000204',
-    school_id: '00000000-0000-0000-0000-000000000001',
-    issue_type: 'illegal_parking' as IssueType,
-    occurred_at: new Date(Date.now() - 5 * 86400000).toISOString(),
-    reviewed_at: new Date(Date.now() - 4 * 86400000).toISOString(),
-    time_window: '06:30 - 07:15',
-    verification_status: 'verified',
-    is_demo: true,
-    is_hidden: false,
-  },
-  {
-    id: '00000000-0000-0000-0000-000000000205',
-    school_id: '00000000-0000-0000-0000-000000000001',
-    issue_type: 'unsafe_crossing' as IssueType,
-    occurred_at: new Date(Date.now() - 7 * 86400000).toISOString(),
-    reviewed_at: new Date(Date.now() - 6 * 86400000).toISOString(),
-    time_window: '11:00 - 12:00',
-    verification_status: 'verified',
-    is_demo: true,
-    is_hidden: false,
-  },
-  {
-    id: '00000000-0000-0000-0000-000000000206',
-    school_id: '00000000-0000-0000-0000-000000000001',
-    issue_type: 'collision_risk' as IssueType,
-    occurred_at: new Date(Date.now() - 12 * 86400000).toISOString(),
-    reviewed_at: new Date(Date.now() - 11 * 86400000).toISOString(),
-    time_window: '16:45 - 17:30',
-    verification_status: 'verified',
-    is_demo: true,
-    is_hidden: false,
-  },
-];
+// Dữ liệu DEMO được nạp đồng bộ từ nguồn duy nhất: @/lib/constants/demo-scenarios.ts
 
 const ISSUE_TYPE_CONFIG: Record<IssueType, { label: string; color: string }> = {
   traffic_jam: { label: 'Ùn tắc giao thông', color: '#2563EB' }, // Blue
@@ -287,12 +242,13 @@ export async function getPublicStatisticsAction(
       };
     }
 
-    // 3. Thử gọi RPC nếu hàm rpc_get_public_statistics đã được nạp trên DB
+    // 3. Thử gọi RPC nếu ở Real Mode (khi includeDemo = true, dùng nguồn DEMO đồng nhất với Bản đồ)
     let rpcResult: any = null;
     const isSchoolUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(schoolData.id);
     const rpcSchoolId = (schoolData.id === 'all' || !isSchoolUUID) ? null : schoolData.id;
-    try {
-      const { data: rpcData, error: rpcErr } = await supabase.rpc('rpc_get_public_statistics', {
+    if (!includeDemo) {
+      try {
+        const { data: rpcData, error: rpcErr } = await supabase.rpc('rpc_get_public_statistics', {
         p_school_id: rpcSchoolId,
         p_start_date: startISO,
         p_end_date: endISO,
@@ -302,8 +258,9 @@ export async function getPublicStatisticsAction(
       if (!rpcErr && rpcData) {
         rpcResult = rpcData;
       }
-    } catch {
-      // Bỏ qua nếu RPC chưa được chạy trên Supabase Cloud
+      } catch {
+        // Bỏ qua nếu RPC chưa được chạy trên Supabase Cloud
+      }
     }
 
     // Kiểm tra lỗi từ RPC nếu có (ví dụ: trường chưa duyệt công khai, khoảng ngày sai)
@@ -433,21 +390,26 @@ export async function getPublicStatisticsAction(
       };
     }
 
-    // 5. Fallback khi RPC chưa được cài đặt: Truy vấn qua Views & Phân định an toàn
-    // 5.1. Lấy danh sách Hotspots công khai từ public_hotspots_view (100% bảo đảm 5 điều kiện)
-    // NGUYÊN TẮC TÁCH BIỆT: Real Mode CHỈ lấy is_demo = false, Demo Mode CHỈ lấy is_demo = true
-    let hotspotsQuery = supabase
-      .from('public_hotspots_view')
-      .select('hotspot_id, school_id, hotspot_name, severity, processing_status, publication_status, published_at, is_demo')
-      .eq('is_demo', includeDemo);
+    // 5. Fallback / Demo Mode: Truy vấn qua Views hoặc nguồn DEMO đồng bộ
+    // NGUYÊN TẮC TÁCH BIỆT: Real Mode CHỈ lấy is_demo = false từ Supabase; Demo Mode dùng nguồn DEMO_SCENARIOS đồng bộ với Bản đồ
+    let publishedHotspots: any[] = [];
+    if (includeDemo) {
+      publishedHotspots = getDemoPublicHotspots().filter(
+        (h) => schoolData.id === 'all' || h.school_id === schoolData.id
+      );
+    } else {
+      let hotspotsQuery = supabase
+        .from('public_hotspots_view')
+        .select('hotspot_id, school_id, hotspot_name, severity, processing_status, publication_status, published_at, is_demo')
+        .eq('is_demo', false);
 
-    if (schoolData.id !== 'all' && isSchoolUUID) {
-      hotspotsQuery = hotspotsQuery.eq('school_id', schoolData.id);
+      if (schoolData.id !== 'all' && isSchoolUUID) {
+        hotspotsQuery = hotspotsQuery.eq('school_id', schoolData.id);
+      }
+
+      const { data: dbHotspots } = await hotspotsQuery;
+      publishedHotspots = dbHotspots || [];
     }
-
-    const { data: dbHotspots } = await hotspotsQuery;
-
-    const publishedHotspots = dbHotspots || [];
 
     const publishedHotspotsCount = publishedHotspots.length;
     const resolvedHotspotsCount = publishedHotspots.filter((h) => h.processing_status === 'resolved').length;
@@ -462,7 +424,14 @@ export async function getPublicStatisticsAction(
     let reportsDataStatus: 'ready' | 'rpc_pending_migration' = 'ready';
     let rpcPendingNotice: string | undefined = undefined;
 
-    if (serviceRoleKey && serviceRoleKey.trim() !== '') {
+    if (includeDemo) {
+      // Chế độ DEMO -> Luôn dùng nguồn DEMO_SCENARIOS đồng nhất với Bản đồ (lọc theo trường nếu có)
+      verifiedReportsList = getDemoReportsForStats().filter(
+        (r) => schoolData.id === 'all' || r.school_id === schoolData.id
+      );
+      dataSource = 'demo_mock_fixtures';
+      reportsDataStatus = 'ready';
+    } else if (serviceRoleKey && serviceRoleKey.trim() !== '') {
       // Nhánh 2a: Có Service Role Key -> Truy vấn an toàn từ server Node.js
       const serverAdmin = createClient(supabaseUrl, serviceRoleKey.trim(), {
         auth: { persistSession: false, autoRefreshToken: false },
@@ -482,11 +451,6 @@ export async function getPublicStatisticsAction(
 
       verifiedReportsList = adminReports || [];
       dataSource = 'server_role_query';
-      reportsDataStatus = 'ready';
-    } else if (includeDemo) {
-      // Nhánh 2b: Chế độ DEMO -> Nạp fixture chuẩn M1 (toàn bộ is_demo: true)
-      verifiedReportsList = CANONICAL_DEMO_REPORTS;
-      dataSource = 'demo_mock_fixtures';
       reportsDataStatus = 'ready';
     } else {
       // Nhánh 2c: Real Mode khi chưa nạp RPC và không có Service Role Key

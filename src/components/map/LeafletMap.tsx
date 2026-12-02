@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import type * as L from 'leaflet';
 import type { PublicHotspot, School } from '@/types';
-import { PROCESSING_STATUS_LABELS, EDUCATION_LEVEL_LABELS } from '@/types';
+import { PROCESSING_STATUS_LABELS, EDUCATION_LEVEL_LABELS, ISSUE_TYPE_LABELS } from '@/types';
+import { DEMO_DISCLAIMER } from '@/lib/constants/demo-scenarios';
 
 interface LeafletMapProps {
   hotspots?: PublicHotspot[];
@@ -433,12 +434,16 @@ export default function LeafletMap({
       hotspots.forEach((hotspot) => {
         const isSelected = selectedHotspotId === hotspot.hotspot_id;
 
-        // Cấu hình Icon theo Mức độ nguy cơ (Severity)
+        // Cấu hình Icon phân biệt rõ: DEMO mô phỏng (Tím Violet + nhãn DEMO) vs Hotspot thực tế (Vàng/Đỏ/Xanh)
         let bgHex = '#D97706'; // attention_needed (Vàng hổ phách)
         let iconSymbol = '⚠️';
         let shapeRadius = '10px';
 
-        if (hotspot.severity === 'high_risk') {
+        if (hotspot.is_demo) {
+          bgHex = '#7C3AED'; // Tím Violet nổi bật riêng cho tình huống DEMO mô phỏng
+          iconSymbol = '🧪';
+          shapeRadius = '12px';
+        } else if (hotspot.severity === 'high_risk') {
           bgHex = '#DC2626'; // high_risk (Đỏ)
           iconSymbol = '🛑';
           shapeRadius = '6px'; // Bát giác/vuông bo nhẹ
@@ -453,6 +458,10 @@ export default function LeafletMap({
           ? 'box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45), 0 8px 16px -2px rgba(0, 0, 0, 0.35); transform: scale(1.12); z-index: 1000;'
           : 'box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);';
 
+        const demoTagHtml = hotspot.is_demo
+          ? `<span style="position:absolute; top:-8px; right:-10px; background:#F59E0B; color:#0F172A; font-size:8px; font-weight:800; padding:1px 4px; border-radius:4px; border:1px solid #FFFFFF; line-height:1.1; letter-spacing:0.02em;">DEMO</span>`
+          : '';
+
         const customHotspotIcon = L.divIcon({
           className: `custom-hotspot-marker-${hotspot.hotspot_id} hotspot-marker-icon-wrapper`,
           html: `
@@ -462,7 +471,7 @@ export default function LeafletMap({
               width: 32px;
               height: 32px;
               border-radius: ${shapeRadius};
-              border: 2px solid #FFFFFF;
+              border: ${hotspot.is_demo ? '2px dashed #FDE68A' : '2px solid #FFFFFF'};
               display: flex;
               align-items: center;
               justify-content: center;
@@ -472,7 +481,8 @@ export default function LeafletMap({
               transform-origin: bottom center;
               transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
               ${selectedGlow}
-            " title="${hotspot.hotspot_name}">
+            " title="${hotspot.is_demo ? '[DEMO] ' : ''}${hotspot.hotspot_name}">
+              ${demoTagHtml}
               ${iconSymbol}
               <div class="hotspot-marker-pointer" style="
                 position: absolute;
@@ -523,37 +533,75 @@ export default function LeafletMap({
           timeRowsHtml += `<div style="display:flex; justify-content:space-between; margin-bottom:2px;"><span style="color:#64748B;">Công bố:</span><strong style="color:#0F172A;">${publishedDateFormatted}</strong></div>`;
         }
 
-        // Gắn Popup chi tiết an toàn
-        marker.bindPopup(`
-          <div style="font-family: inherit; padding: 4px; min-width: 220px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
-              <span style="background: ${bgHex}; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
-                ${hotspot.severity === 'high_risk' ? 'NGUY CƠ CAO' : hotspot.severity === 'attention_needed' ? 'CẦN CHÚ Ý' : 'ĐÃ KHẢO SÁT'}
-              </span>
-              <span style="font-size: 10px; color: #475569; font-weight: 600;">
-                ${statusMeta.label}
-              </span>
+        // Gắn Popup chi tiết: phân biệt rõ Popup DEMO mô phỏng và Popup Hotspot thực tế
+        if (hotspot.is_demo) {
+          const issueLabel = hotspot.issue_type
+            ? ISSUE_TYPE_LABELS[hotspot.issue_type] || 'An toàn giao thông'
+            : 'An toàn giao thông';
+          marker.bindPopup(`
+            <div style="font-family: inherit; padding: 4px; min-width: 240px; max-width: 290px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;">
+                <span style="background: #7C3AED; color: #FFFFFF; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.03em;">
+                  DEMO MÔ PHỎNG ${hotspot.demo_code ? `• ${hotspot.demo_code}` : ''}
+                </span>
+                <span style="font-size: 10px; color: #475569; font-weight: 600;">
+                  ${statusMeta.label}
+                </span>
+              </div>
+
+              <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; margin: 0 0 4px 0; line-height: 1.35;">
+                ${hotspot.hotspot_name}
+              </h4>
+
+              <div style="font-size: 11px; color: #1E293B; font-weight: 600; margin-bottom: 4px;">
+                🏫 ${hotspot.school_name}
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-size: 10px;">
+                <span style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; padding: 1px 6px; border-radius: 5px; font-weight: 600;">
+                  ${issueLabel}
+                </span>
+                ${hotspot.time_window ? `<span style="background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0; padding: 1px 6px; border-radius: 5px;">🕒 ${hotspot.time_window}</span>` : ''}
+              </div>
+
+              ${hotspot.demo_description ? `<p style="font-size: 11px; color: #475569; margin: 0 0 8px 0; line-height: 1.4;">${hotspot.demo_description}</p>` : ''}
+
+              <div style="background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 6px; padding: 6px 8px; font-size: 10px; line-height: 1.35;">
+                <strong>Lưu ý:</strong> ${DEMO_DISCLAIMER}
+              </div>
             </div>
+          `);
+        } else {
+          marker.bindPopup(`
+            <div style="font-family: inherit; padding: 4px; min-width: 220px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
+                <span style="background: ${bgHex}; color: #FFFFFF; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;">
+                  ${hotspot.severity === 'high_risk' ? 'NGUY CƠ CAO' : hotspot.severity === 'attention_needed' ? 'CẦN CHÚ Ý' : 'ĐÃ KHẢO SÁT'}
+                </span>
+                <span style="font-size: 10px; color: #475569; font-weight: 600;">
+                  ${statusMeta.label}
+                </span>
+              </div>
 
-            <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; margin: 0 0 3px 0; line-height: 1.3;">
-              ${hotspot.hotspot_name}
-            </h4>
+              <h4 style="font-size: 13px; font-weight: 700; color: #0F172A; margin: 0 0 3px 0; line-height: 1.3;">
+                ${hotspot.hotspot_name}
+              </h4>
 
-            <p style="font-size: 11px; color: #64748B; margin: 0 0 6px 0;">
-              📍 Vị trí trên tuyến đường
-            </p>
+              <p style="font-size: 11px; color: #64748B; margin: 0 0 6px 0;">
+                📍 Vị trí trên tuyến đường
+              </p>
 
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px; margin-bottom: 6px; font-size: 10px;">
-              <div><strong>Số phản ánh xác minh:</strong> ${hotspot.verified_report_count} phản ánh</div>
-              ${timeRowsHtml ? `<div style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed #CBD5E1;">${timeRowsHtml}</div>` : ''}
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 6px; margin-bottom: 6px; font-size: 10px;">
+                <div><strong>Số phản ánh xác minh:</strong> ${hotspot.verified_report_count} phản ánh</div>
+                ${timeRowsHtml ? `<div style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed #CBD5E1;">${timeRowsHtml}</div>` : ''}
+              </div>
+
+              <div style="font-size: 9px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 4px; display: flex; justify-content: space-between;">
+                <span>Tọa độ tim đường công khai</span>
+              </div>
             </div>
-
-            <div style="font-size: 9px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 4px; display: flex; justify-content: space-between;">
-              <span>Tọa độ tim đường công khai</span>
-              ${hotspot.is_demo ? '<span style="color:#D97706; font-weight:bold;">[DỮ LIỆU DEMO]</span>' : ''}
-            </div>
-          </div>
-        `);
+          `);
+        }
 
         // Xử lý sự kiện click trên Marker
         marker.on('click', () => {
@@ -717,6 +765,13 @@ export default function LeafletMap({
               🏫
             </div>
             <span className="font-semibold text-slate-800">Cơ sở giáo dục ({schools.length} trường)</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="w-5 h-5 rounded-md bg-violet-600 border border-amber-300 text-white flex items-center justify-center text-[10px]">
+              🧪
+            </div>
+            <span className="font-semibold text-violet-800">Tình huống DEMO (Mô phỏng)</span>
           </div>
 
           <div className="flex items-center gap-2">

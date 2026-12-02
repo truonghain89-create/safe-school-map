@@ -95,19 +95,7 @@ export function HotspotFilter({
         <option value="90d">Trong 90 ngày gần nhất</option>
       </Select>
 
-      {/* Tách bạch Dữ liệu Thí điểm DEMO */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-        <label className="flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={filter.includeDemo}
-            onChange={(e) => onChange({ ...filter, includeDemo: e.target.checked })}
-            className="w-4 h-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500 transition-colors"
-          />
-          <span className="text-slate-700 font-medium">Bao gồm điểm thí điểm (DEMO)</span>
-        </label>
-        <span className="text-[10px] text-slate-400">Kiểm thử M1</span>
-      </div>
+      {/* Trạng thái nút DEMO được đặt nổi bật tại thanh công cụ phía trên bản đồ */}
 
       {/* Thống kê & Nút Đặt lại bộ lọc */}
       <div className="pt-2 flex items-center justify-between">

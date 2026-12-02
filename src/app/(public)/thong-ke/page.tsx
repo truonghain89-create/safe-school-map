@@ -193,7 +193,7 @@ export default function PublicStatisticsPage() {
               Đang bật chế độ xem dữ liệu thử nghiệm (DEMO Mode)
             </strong>
             <p className="text-amber-800 text-[11px] leading-relaxed">
-              Các số liệu dưới đây được tổng hợp từ dữ liệu mẫu chuẩn M1 nhằm phục vụ kiểm thử tính năng và đánh giá trực quan bố cục biểu đồ. Dữ liệu này <strong>không phản ánh</strong> tình trạng an toàn giao thông thực tế của các trường học trong hệ thống.
+              Các số liệu dưới đây được tổng hợp trực tiếp từ <strong>6 tình huống mô phỏng DEMO</strong> đồng bộ với Bản đồ số, nhằm minh họa cách hệ thống phân loại và tổng hợp dữ liệu. Dữ liệu này <strong>không phản ánh</strong> tình trạng an toàn giao thông thực tế của các trường học trong hệ thống.
             </p>
           </div>
         </div>

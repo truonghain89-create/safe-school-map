@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import Link from 'next/link';
 import MapWrapper from '@/components/map/MapWrapper';
 import { HotspotList } from '@/components/map/HotspotList';
 import { HotspotFilter, type HotspotFilterState } from '@/components/map/HotspotFilter';
@@ -80,10 +81,9 @@ export default function MapPage() {
         getActiveSchools(),
       ]);
 
-      if (hotspotsRes.error) {
+      setHotspots(hotspotsRes.data);
+      if (hotspotsRes.error && hotspotsRes.data.length === 0) {
         setError(hotspotsRes.error);
-      } else {
-        setHotspots(hotspotsRes.data);
       }
 
       if (!schoolsRes.error) {
@@ -327,49 +327,90 @@ export default function MapPage() {
             activeTabMobile === 'map' ? 'block' : 'hidden lg:flex'
           }`}
         >
-          {/* Dual Layer Controller Bar */}
-          <div className="mb-3 p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-navy-950 flex items-center gap-1.5 uppercase text-[11px] tracking-wide">
+          {/* Dual Layer Controller Bar + Prominent DEMO Toggle */}
+          <div className="mb-3 p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-bold text-navy-950 flex items-center gap-1.5 uppercase text-[11px] tracking-wide mr-1">
                 <Layers className="w-3.5 h-3.5 text-blue-600" />
-                Lớp dữ liệu bản đồ:
+                Lớp dữ liệu:
               </span>
-            </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
               {/* Layer A Switch: Trường học */}
               <button
                 type="button"
                 onClick={() => setShowSchoolsLayer(!showSchoolsLayer)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-micro active:scale-95 ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-micro active:scale-95 ${
                   showSchoolsLayer
-                    ? 'bg-navy-950 text-white border-navy-900 shadow-xs ring-2 ring-blue-500/20'
+                    ? 'bg-navy-950 text-white border-navy-900 shadow-xs'
                     : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100 opacity-60'
                 }`}
-                title="Bật/Tắt hiển thị vị trí 73 trường học trên bản đồ"
+                title="Bật/Tắt hiển thị vị trí trường học trên bản đồ"
               >
                 <span>🏫</span>
-                <span>Lớp Trường học ({filteredSchools.length})</span>
-                <span className={`w-2 h-2 rounded-full ${showSchoolsLayer ? 'bg-emerald-400 animate-pulse' : 'bg-slate-300'}`} />
+                <span>Trường học ({filteredSchools.length})</span>
               </button>
 
               {/* Layer B Switch: Điểm nguy cơ */}
               <button
                 type="button"
                 onClick={() => setShowHotspotsLayer(!showHotspotsLayer)}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-micro active:scale-95 ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-micro active:scale-95 ${
                   showHotspotsLayer
-                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs ring-2 ring-amber-500/20'
+                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100 opacity-60'
                 }`}
-                title="Bật/Tắt hiển thị các điểm nguy cơ an toàn giao thông"
+                title="Bật/Tắt hiển thị các điểm nguy cơ và tình huống DEMO"
               >
                 <span>⚠️</span>
-                <span>Lớp Điểm nguy cơ ({filteredHotspots.length})</span>
-                <span className={`w-2 h-2 rounded-full ${showHotspotsLayer ? 'bg-white animate-pulse' : 'bg-slate-300'}`} />
+                <span>Điểm nguy cơ ({filteredHotspots.length})</span>
               </button>
             </div>
+
+            {/* Nút Chế độ DEMO nổi bật */}
+            <div className="flex items-center gap-2.5 self-start sm:self-auto">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={filter.includeDemo}
+                onClick={() => setFilter({ ...filter, includeDemo: !filter.includeDemo })}
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all duration-micro active:scale-95 ${
+                  filter.includeDemo
+                    ? 'bg-violet-600 text-white border-violet-700 shadow-xs ring-2 ring-violet-500/20'
+                    : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
+                }`}
+                title="Bật/Tắt hiển thị 6 tình huống mô phỏng DEMO trên bản đồ"
+              >
+                <span>🧪</span>
+                <span>Chế độ DEMO</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${
+                    filter.includeDemo ? 'bg-amber-300 text-navy-950' : 'bg-slate-200 text-slate-600'
+                  }`}
+                >
+                  {filter.includeDemo ? 'BẬT' : 'TẮT'}
+                </span>
+              </button>
+              {filter.includeDemo && (
+                <span className="hidden xl:inline text-[11px] font-medium text-violet-700">
+                  Đang hiển thị dữ liệu mô phỏng
+                </span>
+              )}
+            </div>
           </div>
+
+          {filter.includeDemo && (
+            <div className="mb-3 px-3 py-2 rounded-xl bg-violet-50 border border-violet-200/80 text-[11px] text-violet-900 flex items-center justify-between gap-2">
+              <span>
+                <strong>Chế độ DEMO đang bật:</strong> Đang hiển thị 6 tình huống mô phỏng tại các trường thuộc Biên Hòa (cũ) để minh họa quy trình. Đây không phải sự cố thực tế đã xác minh.
+              </span>
+              <Link
+                href="/thong-ke"
+                className="shrink-0 font-bold text-violet-700 hover:underline"
+              >
+                Xem thống kê DEMO &rarr;
+              </Link>
+            </div>
+          )}
 
           <MapWrapper
             hotspots={filteredHotspots}
@@ -654,7 +695,7 @@ export default function MapPage() {
           Quy chuẩn Chú giải Ký hiệu Bản đồ Đa trường (Map Legend)
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
           {/* Ký hiệu 1: Cơ sở giáo dục */}
           <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
             <div className="w-8 h-8 rounded-lg bg-navy-950 text-white flex items-center justify-center font-bold text-base shrink-0 border border-white shadow-xs">
@@ -703,6 +744,19 @@ export default function MapPage() {
               <strong className="text-emerald-950 block">Mức: Đã khảo sát</strong>
               <p className="text-emerald-800 text-[11px] leading-relaxed">
                 Biểu tượng Khiên tròn: Đã khảo sát thực địa tại thời điểm ghi nhận, trật tự giao thông ổn định.
+              </p>
+            </div>
+          </div>
+
+          {/* Ký hiệu 5: Tình huống DEMO mô phỏng */}
+          <div className="flex items-start gap-3 p-3 rounded-xl bg-violet-50/70 border border-violet-200">
+            <div className="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-xs text-sm border border-amber-300">
+              🧪
+            </div>
+            <div className="space-y-0.5">
+              <strong className="text-violet-950 block">Tình huống DEMO</strong>
+              <p className="text-violet-800 text-[11px] leading-relaxed">
+                Huy hiệu Tím viền nét đứt + nhãn DEMO: Tình huống mô phỏng trình diễn, không phải sự cố thực tế.
               </p>
             </div>
           </div>

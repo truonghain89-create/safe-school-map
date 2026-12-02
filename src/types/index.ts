@@ -264,6 +264,10 @@ export interface PublicHotspot {
   time_window?: string | null;           // Khung giờ ảnh hưởng (VD: '16:30 - 17:30')
   valid_from?: string | null;            // Ngày bắt đầu có hiệu lực
   valid_until?: string | null;           // Ngày hết hiệu lực (nếu có)
+  // Trường mở rộng cho tình huống DEMO mô phỏng (không ảnh hưởng dữ liệu thật)
+  issue_type?: IssueType;
+  demo_description?: string;
+  demo_code?: string;
 }
 
 // 11. Khảo sát thực địa (HotspotSurvey)
