@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { SeverityBadge } from '@/components/common/Badge';
 import { Button } from '@/components/common/Button';
 import {
@@ -12,6 +12,7 @@ import {
   Compass,
   FileCheck2,
   Timer,
+  GripHorizontal,
 } from 'lucide-react';
 import type { PublicHotspot } from '@/types';
 import { PROCESSING_STATUS_LABELS, ISSUE_TYPE_LABELS } from '@/types';
@@ -96,11 +97,97 @@ export function HotspotDetailDrawer({
     validFromTime ||
     validUntilTime;
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+    minX: number;
+    maxX: number;
+    minY: number;
+    maxY: number;
+  }>({
+    active: false,
+    startX: 0,
+    startY: 0,
+    originX: 0,
+    originY: 0,
+    minX: 0,
+    maxX: 0,
+    minY: 0,
+    maxY: 0,
+  });
+
+  useEffect(() => {
+    setOffset({ x: 0, y: 0 });
+  }, [hotspot?.hotspot_id]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    const el = drawerRef.current;
+    const parent = el?.offsetParent as HTMLElement | null;
+    if (!el || !parent) return;
+
+    const pRect = parent.getBoundingClientRect();
+    const dRect = el.getBoundingClientRect();
+    const margin = 8;
+
+    // Giới hạn phạm vi kéo nằm gọn bên trong khung bản đồ
+    const minX = offset.x + (pRect.left + margin - dRect.left);
+    const maxX = offset.x + (pRect.right - margin - dRect.right);
+    const minY = offset.y + (pRect.top + margin - dRect.top);
+    const maxY = offset.y + (pRect.bottom - margin - dRect.bottom);
+
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: offset.x,
+      originY: offset.y,
+      minX: Math.min(minX, maxX),
+      maxX: Math.max(minX, maxX),
+      minY: Math.min(minY, maxY),
+      maxY: Math.max(minY, maxY),
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const nextX = dragRef.current.originX + (e.clientX - dragRef.current.startX);
+    const nextY = dragRef.current.originY + (e.clientY - dragRef.current.startY);
+    setOffset({
+      x: Math.max(dragRef.current.minX, Math.min(dragRef.current.maxX, nextX)),
+      y: Math.max(dragRef.current.minY, Math.min(dragRef.current.maxY, nextY)),
+    });
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    dragRef.current.active = false;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+  };
+
   return (
-    <div className="absolute top-16 left-3 right-3 sm:right-auto sm:w-[340px] z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-3.5 space-y-2.5 transition-all duration-micro ease-emil-out max-h-[68vh] overflow-y-auto">
-      {/* Header bar */}
-      <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
+    <div
+      ref={drawerRef}
+      style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
+      className="absolute top-16 left-3 right-3 sm:right-auto sm:w-[340px] z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-3.5 space-y-2.5 max-h-[68vh] overflow-y-auto"
+    >
+      {/* Drag Handle + Header bar */}
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2 cursor-grab active:cursor-grabbing touch-none select-none"
+        title="Kéo để di chuyển bảng trong bản đồ"
+      >
         <div className="flex items-center gap-1.5 flex-wrap">
+          <GripHorizontal className="w-4 h-4 text-slate-400 shrink-0" />
           {hotspot.is_demo ? (
             <span className="px-2 py-0.5 rounded-full bg-navy-950 text-amber-300 font-bold text-[10px] tracking-wide uppercase">
               DEMO MÔ PHỎNG {hotspot.demo_code ? `• ${hotspot.demo_code}` : ''}
