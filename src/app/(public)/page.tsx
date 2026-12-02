@@ -360,7 +360,7 @@ export default function HomePage() {
             {/* Đường nối ngang trên Desktop */}
             <div className="hidden lg:block absolute top-5 left-[10%] right-[10%] h-0.5 bg-slate-200 pointer-events-none" />
 
-            <ol className="relative space-y-6 lg:space-y-0 lg:grid lg:grid-cols-5 lg:gap-6 border-l-2 border-slate-200 ml-4 pl-6 lg:border-l-0 lg:ml-0 lg:pl-0">
+            <ol className="relative space-y-5 lg:space-y-0 lg:grid lg:grid-cols-5 lg:gap-6">
               {[
                 {
                   step: 1,
@@ -397,23 +397,28 @@ export default function HomePage() {
                   desc: 'Người phê duyệt duyệt đủ 5 điều kiện để công khai lên bản đồ; phối hợp lực lượng can thiệp và cập nhật tiến độ.',
                   accent: 'bg-emerald-600 text-white',
                 },
-              ].map((item) => (
+              ].map((item, idx, arr) => (
                 <li
                   key={item.step}
-                  className="relative lg:flex lg:flex-col lg:items-center lg:text-center group"
+                  className="relative flex items-start gap-4 lg:flex-col lg:items-center lg:text-center lg:gap-0 group"
                 >
-                  {/* Node tròn đánh số: trên mobile nằm đè lên đường kẻ trái, trên desktop nằm giữa đường kẻ ngang */}
-                  <div
-                    className={`-left-[37px] lg:left-auto absolute lg:relative top-0 w-10 h-10 rounded-full ${item.accent} font-bold text-sm flex items-center justify-center ring-4 ring-slate-50 shadow-xs transition-transform duration-micro group-hover:-translate-y-0.5 shrink-0 z-10`}
-                  >
-                    {item.step}
+                  {/* Cột trái trên mobile: Node tròn + đường nối dọc */}
+                  <div className="flex flex-col items-center shrink-0 lg:block">
+                    <div
+                      className={`w-9 h-9 lg:w-10 lg:h-10 rounded-full ${item.accent} font-bold text-sm flex items-center justify-center ring-4 ring-slate-50 shadow-xs transition-transform duration-micro group-hover:-translate-y-0.5 z-10`}
+                    >
+                      {item.step}
+                    </div>
+                    {idx < arr.length - 1 && (
+                      <div className="w-0.5 h-8 bg-slate-200 mt-2 lg:hidden" />
+                    )}
                   </div>
 
-                  <div className="lg:mt-4 space-y-1.5">
+                  <div className="lg:mt-4 space-y-1 pb-2 lg:pb-0">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
                       {item.role}
                     </span>
-                    <h3 className="text-base font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-sm sm:text-base font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">

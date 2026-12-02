@@ -175,7 +175,7 @@ export function HotspotDetailDrawer({
     <div
       ref={drawerRef}
       style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
-      className="absolute top-16 left-3 right-3 sm:right-auto sm:w-[340px] z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-3.5 space-y-2.5 max-h-[68vh] overflow-y-auto"
+      className="absolute bottom-2 left-2 right-2 sm:bottom-auto sm:top-16 sm:left-3 sm:right-auto sm:w-[340px] z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-lg p-3 sm:p-3.5 space-y-2 sm:space-y-2.5 max-h-[42vh] sm:max-h-[68vh] overflow-y-auto"
     >
       {/* Drag Handle + Header bar */}
       <div
