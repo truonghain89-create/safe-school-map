@@ -430,9 +430,8 @@ export default function AdminHotspotsPage() {
                   return (
                     <tr
                       key={h.id}
-                      className={`hover:bg-slate-50/80 transition-colors ${
-                        highlightedId === h.id ? 'animate-row-highlight' : ''
-                      }`}
+                      className={`hover:bg-slate-50/80 transition-colors ${highlightedId === h.id ? 'animate-row-highlight' : ''
+                        }`}
                     >
                       <td className="p-3.5">
                         <div className="font-bold text-navy-950 flex items-center gap-1.5">
@@ -456,13 +455,12 @@ export default function AdminHotspotsPage() {
 
                       <td className="p-3.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                            h.severity === 'high_risk'
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${h.severity === 'high_risk'
                               ? 'bg-rose-100 text-rose-800'
                               : h.severity === 'attention_needed'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-emerald-100 text-emerald-800'
-                          }`}
+                                ? 'bg-amber-100 text-amber-800'
+                                : 'bg-emerald-100 text-emerald-800'
+                            }`}
                         >
                           {h.severity === 'high_risk' && '🛑'}
                           {h.severity === 'attention_needed' && '⚠️'}
@@ -492,13 +490,12 @@ export default function AdminHotspotsPage() {
 
                       <td className="p-3.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                            h.publication_status === 'published' && !h.is_hidden
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${h.publication_status === 'published' && !h.is_hidden
                               ? 'bg-emerald-100 text-emerald-800'
                               : h.is_hidden || h.publication_status === 'hidden'
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-slate-100 text-slate-800'
-                          }`}
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-slate-100 text-slate-800'
+                            }`}
                         >
                           {h.publication_status === 'published' && !h.is_hidden ? (
                             <ShieldCheck className="w-3 h-3 text-emerald-600" />
@@ -509,8 +506,8 @@ export default function AdminHotspotsPage() {
                             {h.is_hidden || h.publication_status === 'hidden'
                               ? 'Đã ẩn (hidden)'
                               : h.publication_status === 'published'
-                              ? 'Đã công khai'
-                              : 'Chưa công khai'}
+                                ? 'Đã công khai'
+                                : 'Chưa công khai'}
                           </span>
                         </span>
                       </td>
@@ -610,9 +607,9 @@ export default function AdminHotspotsPage() {
                   onChange={(e) => setNewSeverity(e.target.value as HotspotSeverity)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="attention_needed">⚠️ Cần chú ý (Vàng hổ phách)</option>
-                  <option value="high_risk">🛑 Nguy cơ cao (Đỏ cảnh báo)</option>
-                  <option value="surveyed_safe">🛡️ Đã khảo sát, chưa ghi nhận nguy cơ (Xanh lá)</option>
+                  <option value="attention_needed">Cần chú ý (Vàng hổ phách)</option>
+                  <option value="high_risk">Nguy cơ cao (Đỏ cảnh báo)</option>
+                  <option value="surveyed_safe">Đã khảo sát, chưa ghi nhận nguy cơ (Xanh lá)</option>
                 </select>
                 <span className="text-[10px] text-slate-400 mt-1 block">
                   * Yêu cầu bảo vệ: Mức độ do cán bộ tự thẩm định, AI không tự quyết định.
@@ -698,11 +695,10 @@ export default function AdminHotspotsPage() {
                 value={hideReason}
                 onChange={(e) => setHideReason(e.target.value)}
                 placeholder="VD: Hạ tầng khu vực đã được hoàn tất thi công xong gờ giảm tốc..."
-                className={`w-full p-3 rounded-xl border text-xs text-navy-950 focus:outline-none focus:ring-2 ${
-                  hideReason.trim().length > 0 && hideReason.trim().length < 5
+                className={`w-full p-3 rounded-xl border text-xs text-navy-950 focus:outline-none focus:ring-2 ${hideReason.trim().length > 0 && hideReason.trim().length < 5
                     ? 'border-rose-300 focus:ring-rose-500'
                     : 'border-slate-200 focus:ring-rose-500'
-                }`}
+                  }`}
               />
             </div>
 

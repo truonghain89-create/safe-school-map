@@ -209,82 +209,62 @@ export default function MapPage() {
   }, [filteredHotspots]);
 
   return (
-    <div className="flex-1 flex flex-col p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+    <div className="flex-1 flex flex-col p-4 sm:p-5 lg:p-6 max-w-7xl mx-auto w-full space-y-4">
       {/* =========================================================================
-          SECTION A: HEADER TRANG BẢN ĐỒ & BREADCRUMB
+          SECTION A: COMPACT HEADER & METRICS STRIP (Ưu tiên Bản đồ lên đầu màn hình)
          ========================================================================= */}
-      <div className="space-y-3 border-b border-slate-200/90 pb-5">
-        <Breadcrumb items={[{ label: 'Bản đồ số tương tác' }]} />
+      <div className="space-y-2.5 border-b border-slate-200/80 pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Breadcrumb items={[{ label: 'Bản đồ số tương tác' }]} />
+          <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
+            <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold">
+              <Database className="w-3 h-3" />
+              73 cơ sở xác minh
+            </span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="hidden sm:inline">Biên Hòa (cũ) &rarr; Định hướng TP. Đồng Nai</span>
+          </div>
+        </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold tracking-wide uppercase">
-                Bản đồ số đa trường
-              </span>
-              <span className="text-xs text-slate-500 font-medium">
-                Triển khai ban đầu: TP. Biên Hòa (cũ) &bull; Định hướng: TP. Đồng Nai
-              </span>
-              <span className="flex items-center gap-1 text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold">
-                <Database className="w-3 h-3" />
-                73 cơ sở giáo dục đã xác minh
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-navy-950 tracking-tight">
               BẢN ĐỒ CỔNG TRƯỜNG AN TOÀN – BIÊN HÒA (CŨ)
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-              Không gian số trực quan tích hợp 2 lớp độc lập trong phạm vi triển khai ban đầu (30 phường/xã Biên Hòa cũ), hướng tới mở rộng trên địa bàn TP. Đồng Nai.
+            <p className="text-xs text-slate-600 mt-0.5">
+              Tích hợp lớp vị trí trường học và các điểm cảnh báo an toàn giao thông trong phạm vi 30 phường/xã.
             </p>
           </div>
 
-          {/* Quick city overview trigger */}
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between gap-4 shrink-0 hover:border-blue-300 transition-all">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-navy-950 text-white flex items-center justify-center font-bold text-lg shadow-xs">
-                🏛️
-              </div>
-              <div className="text-xs">
-                <div className="font-bold text-navy-950">
-                  {schools.length} Cơ sở giáo dục
-                </div>
-                <span className="text-slate-500 text-[11px] block mt-0.5">
-                  Đại học &bull; Cao đẳng &bull; THPT &bull; THCS &bull; Tiểu học
-                </span>
-              </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] shrink-0">
+            <div className="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+              <SchoolIcon className="w-3.5 h-3.5 text-navy-950" />
+              <span className="text-slate-600">Trường:</span>
+              <strong className="text-navy-950 font-bold">{filteredSchools.length}/{schools.length}</strong>
+            </div>
+            <div className="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+              <span className="text-slate-600">Cần chú ý:</span>
+              <strong className="text-amber-700 font-bold">{stats.attentionNeeded}</strong>
+            </div>
+            <div className="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+              <AlertOctagon className="w-3.5 h-3.5 text-rose-600" />
+              <span className="text-slate-600">Nguy cơ cao:</span>
+              <strong className="text-rose-700 font-bold">{stats.highRisk}</strong>
+            </div>
+            <div className="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200/80 flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-slate-600">Đã khảo sát:</span>
+              <strong className="text-emerald-700 font-bold">{stats.surveyedSafe}</strong>
             </div>
             <button
               type="button"
               onClick={() => handleFlyTo(BIEN_HOA_GEO.center.lat, BIEN_HOA_GEO.center.lng, BIEN_HOA_GEO.defaultZoom)}
-              className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition-all active:scale-95 whitespace-nowrap"
+              className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold border border-blue-200 transition-colors"
+              title="Đưa bản đồ về toàn cảnh Biên Hòa (cũ)"
             >
               Toàn cảnh
             </button>
-          </div>
-        </div>
-
-        {/* Thống kê nhanh thanh số liệu */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 pt-2 text-xs">
-          <div className="p-2.5 sm:p-3 rounded-xl bg-blue-50/70 border border-blue-200/80 flex items-center justify-between shadow-2xs">
-            <span className="text-blue-900 font-medium">Trường học hiển thị:</span>
-            <strong className="text-blue-950 font-bold text-sm">{filteredSchools.length} / {schools.length}</strong>
-          </div>
-          <div className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between shadow-2xs">
-            <span className="text-slate-600 font-medium">Điểm nguy cơ ATGT:</span>
-            <strong className="text-navy-950 font-bold text-sm">{stats.total}</strong>
-          </div>
-          <div className="p-2.5 sm:p-3 rounded-xl bg-amber-50/60 border border-amber-200/80 flex items-center justify-between shadow-2xs">
-            <span className="text-amber-800 font-medium">Cần chú ý:</span>
-            <strong className="text-amber-950 font-bold text-sm">{stats.attentionNeeded}</strong>
-          </div>
-          <div className="p-2.5 sm:p-3 rounded-xl bg-rose-50/60 border border-rose-200/80 flex items-center justify-between shadow-2xs">
-            <span className="text-rose-800 font-medium">Nguy cơ cao:</span>
-            <strong className="text-rose-950 font-bold text-sm">{stats.highRisk}</strong>
-          </div>
-          <div className="p-2.5 sm:p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 flex items-center justify-between col-span-2 sm:col-span-1 shadow-2xs">
-            <span className="text-emerald-800 font-medium">Đã khảo sát:</span>
-            <strong className="text-emerald-950 font-bold text-sm">{stats.surveyedSafe}</strong>
           </div>
         </div>
       </div>
@@ -346,7 +326,7 @@ export default function MapPage() {
                 }`}
                 title="Bật/Tắt hiển thị vị trí trường học trên bản đồ"
               >
-                <span>🏫</span>
+                <SchoolIcon className="w-3.5 h-3.5" />
                 <span>Trường học ({filteredSchools.length})</span>
               </button>
 
@@ -361,7 +341,7 @@ export default function MapPage() {
                 }`}
                 title="Bật/Tắt hiển thị các điểm nguy cơ và tình huống DEMO"
               >
-                <span>⚠️</span>
+                <AlertTriangle className="w-3.5 h-3.5" />
                 <span>Điểm nguy cơ ({filteredHotspots.length})</span>
               </button>
             </div>
@@ -378,7 +358,7 @@ export default function MapPage() {
                     ? 'bg-navy-950 text-white border-navy-900 shadow-xs ring-2 ring-amber-400/30'
                     : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
                 }`}
-                title="Bật/Tắt hiển thị 6 biển báo mô phỏng DEMO trên bản đồ"
+                title="Bật/Tắt hiển thị 6 biển báo mô phỏng DEMO trên bản đồ (không phải sự cố thực tế)"
               >
                 <svg width="16" height="15" viewBox="0 0 36 32" fill="none" className="shrink-0">
                   <path d="M16.27 2.4a2 2 0 0 1 3.46 0l13.5 23.4A2 2 0 0 1 31.5 28.8H4.5a2 2 0 0 1-1.73-3l13.5-23.4z" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.6"/>
@@ -395,26 +375,16 @@ export default function MapPage() {
                 </span>
               </button>
               {filter.includeDemo && (
-                <span className="hidden xl:inline text-[11px] font-medium text-slate-600">
-                  Đang hiển thị dữ liệu mô phỏng
-                </span>
+                <Link
+                  href="/thong-ke"
+                  className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:underline whitespace-nowrap"
+                  title="Đang hiển thị 6 biển báo mô phỏng"
+                >
+                  Thống kê DEMO &rarr;
+                </Link>
               )}
             </div>
           </div>
-
-          {filter.includeDemo && (
-            <div className="mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/90 text-[11px] text-amber-950 flex items-center justify-between gap-2">
-              <span>
-                <strong>Chế độ DEMO đang bật:</strong> Đang hiển thị 6 biển báo mô phỏng tại các trường thuộc Biên Hòa (cũ) để minh họa quy trình. Đây không phải sự cố thực tế đã xác minh.
-              </span>
-              <Link
-                href="/thong-ke"
-                className="shrink-0 font-bold text-blue-700 hover:underline"
-              >
-                Xem thống kê DEMO &rarr;
-              </Link>
-            </div>
-          )}
 
           <MapWrapper
             hotspots={filteredHotspots}
@@ -661,8 +631,9 @@ export default function MapPage() {
                         </h4>
 
                         {s.campus_name && (
-                          <div className="text-[10px] font-semibold text-blue-600">
-                            📌 {s.campus_name}
+                          <div className="text-[10px] font-semibold text-blue-600 flex items-center gap-1">
+                            <MapPin className="w-3 h-3 shrink-0" />
+                            <span>{s.campus_name}</span>
                           </div>
                         )}
 
@@ -702,8 +673,8 @@ export default function MapPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
           {/* Ký hiệu 1: Cơ sở giáo dục */}
           <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div className="w-8 h-8 rounded-lg bg-navy-950 text-white flex items-center justify-center font-bold text-base shrink-0 border border-white shadow-xs">
-              🏫
+            <div className="w-8 h-8 rounded-lg bg-navy-950 text-white flex items-center justify-center shrink-0 border border-white shadow-xs">
+              <SchoolIcon className="w-4 h-4" />
             </div>
             <div className="space-y-0.5">
               <strong className="text-navy-950 block">Cơ sở giáo dục ({schools.length} trường)</strong>
@@ -715,39 +686,39 @@ export default function MapPage() {
 
           {/* Ký hiệu 2: Cần chú ý */}
           <div className="flex items-start gap-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200">
-            <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs text-sm">
-              ⚠️
+            <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <AlertTriangle className="w-4 h-4" />
             </div>
             <div className="space-y-0.5">
               <strong className="text-amber-950 block">Mức: Cần chú ý</strong>
               <p className="text-amber-800 text-[11px] leading-relaxed">
-                Biểu tượng Tam giác bo góc + Cảnh báo: Khu vực có phản ánh đã xác minh, cần lưu tâm theo dõi.
+                Khu vực có phản ánh đã xác minh, cần lưu tâm theo dõi.
               </p>
             </div>
           </div>
 
           {/* Ký hiệu 3: Nguy cơ cao */}
           <div className="flex items-start gap-3 p-3 rounded-xl bg-rose-50/60 border border-rose-200">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-xs text-sm">
-              🛑
+            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <AlertOctagon className="w-4 h-4" />
             </div>
             <div className="space-y-0.5">
               <strong className="text-rose-950 block">Mức: Nguy cơ cao</strong>
               <p className="text-rose-800 text-[11px] leading-relaxed">
-                Biểu tượng Bát giác dừng: Đã khảo sát hiện trường xác nhận có yếu tố va chạm, khuất tầm nhìn.
+                Đã khảo sát hiện trường xác nhận có yếu tố va chạm, khuất tầm nhìn.
               </p>
             </div>
           </div>
 
           {/* Ký hiệu 4: Đã khảo sát chưa ghi nhận nguy cơ */}
           <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs text-sm">
-              🛡️
+            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <ShieldCheck className="w-4 h-4" />
             </div>
             <div className="space-y-0.5">
               <strong className="text-emerald-950 block">Mức: Đã khảo sát</strong>
               <p className="text-emerald-800 text-[11px] leading-relaxed">
-                Biểu tượng Khiên tròn: Đã khảo sát thực địa tại thời điểm ghi nhận, trật tự giao thông ổn định.
+                Đã khảo sát thực địa tại thời điểm ghi nhận, trật tự giao thông ổn định.
               </p>
             </div>
           </div>

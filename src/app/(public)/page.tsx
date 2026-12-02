@@ -38,9 +38,7 @@ export default function HomePage() {
          ========================================================================= */}
       <section className="relative overflow-hidden bg-navy-950 text-white pt-16 sm:pt-20 lg:pt-24 xl:pt-28 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-6 lg:px-8">
         {/* Subtle structural grid background */}
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-        <div className="absolute top-1/4 -left-48 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
-        <div className="absolute bottom-10 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-14 items-center">
@@ -53,9 +51,9 @@ export default function HomePage() {
               </div>
 
               {/* Tiêu đề chính (Stagger 2: 120ms) */}
-              <h1 className="animate-hero-2 text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-extrabold tracking-tight leading-[1.14] text-white">
+              <h1 className="animate-hero-2 text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] font-extrabold tracking-tight leading-[1.15] text-white">
                 CỔNG TRƯỜNG AN TOÀN <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">
+                <span className="text-sky-400">
                   Bắt đầu từ những dữ liệu nhỏ
                 </span>
               </h1>
@@ -184,75 +182,71 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: PHẠM VI ĐỊA LÝ & LỘ TRÌNH MỞ RỘNG
+          SECTION 3: PHẠM VI ĐỊA LÝ & LỘ TRÌNH MỞ RỘNG (Flat Split Layout, No Nested Cards)
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
         <ScrollReveal>
-          <div className="block-elevated-dark text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-700/80 shadow-2xl relative overflow-hidden ring-1 ring-blue-500/20 card-sheen">
-            <div className="absolute right-0 top-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-400/30">
-                  <School className="w-3.5 h-3.5 text-blue-400" />
-                  <span>PHẠM VI ĐỊA LÝ &amp; ĐỊNH HƯỚNG PHÁT TRIỂN</span>
+          <div className="bg-navy-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-lg">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="inline-flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-wider">
+                  <School className="w-4 h-4" />
+                  <span>Phạm vi địa lý &amp; Định hướng phát triển</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-[1.2]">
                   Triển khai ban đầu tại Biên Hòa (cũ), hướng tới TP. Đồng Nai
                 </h2>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
                   SAFE SCHOOL MAP được thiết kế cho mạng lưới nhiều trường học trên địa bàn thành phố Đồng Nai theo đơn vị hành chính mới. Trong giai đoạn đầu, dự án tập trung khảo sát và thu thập dữ liệu tại khu vực Biên Hòa (cũ) để làm nền tảng hoàn thiện quy trình trước khi mở rộng. Trường THPT Tam Hiệp là địa điểm khảo sát đầu tiên phục vụ thử nghiệm mô hình.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-                  <div className="block-inset-dark p-4 rounded-xl border border-slate-700/80 space-y-1.5 transition-all hover:border-slate-500 hover:scale-[1.01]">
-                    <span className="text-[11px] text-slate-400 block font-semibold">Định hướng phát triển</span>
-                    <span className="font-bold text-white text-sm">TP. Đồng Nai (ĐVHC mới)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-slate-800/80 text-xs">
+                  <div className="border-l-2 border-sky-400 pl-3.5 space-y-1">
+                    <span className="text-[11px] text-slate-400 block font-semibold uppercase tracking-wide">Định hướng phát triển</span>
+                    <span className="font-bold text-white text-sm block">TP. Đồng Nai (ĐVHC mới)</span>
                     <span className="text-[11px] text-slate-400 block">Hướng tới phục vụ đa trường học trên toàn địa bàn thành phố</span>
                   </div>
 
-                  <div className="block-inset-dark p-4 rounded-xl border border-slate-700/80 space-y-1.5 transition-all hover:border-slate-500 hover:scale-[1.01]">
-                    <span className="text-[11px] text-slate-400 block font-semibold">Phạm vi triển khai ban đầu</span>
-                    <span className="font-bold text-white text-sm">Khu vực Biên Hòa (cũ)</span>
+                  <div className="border-l-2 border-emerald-400 pl-3.5 space-y-1">
+                    <span className="text-[11px] text-slate-400 block font-semibold uppercase tracking-wide">Phạm vi triển khai ban đầu</span>
+                    <span className="font-bold text-white text-sm block">Khu vực Biên Hòa (cũ)</span>
                     <span className="text-[11px] text-slate-400 block">Nghiên cứu và tổng hợp dữ liệu trường học tại 30 phường/xã</span>
                   </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 space-y-3">
-                <div className="block-inset-dark p-5 rounded-2xl border border-slate-700/80 space-y-3.5 shadow-md">
-                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider block">
-                    Phân định 3 phạm vi dự án
-                  </span>
-                  <ul className="text-xs text-slate-300 space-y-2.5">
-                    <li className="flex items-start gap-2">
-                      <Compass className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span><strong>Định hướng phát triển:</strong> Thành phố Đồng Nai theo đơn vị hành chính mới.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Layers className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                      <span><strong>Triển khai ban đầu:</strong> Khu vực thành phố Biên Hòa trước sắp xếp hành chính (Biên Hòa cũ).</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                      <span><strong>Khảo sát ban đầu:</strong> Trường THPT Tam Hiệp (địa điểm thử nghiệm quy trình đầu tiên).</span>
-                    </li>
-                  </ul>
+              <div className="lg:col-span-5 bg-slate-900/70 rounded-2xl p-6 border border-slate-800 space-y-4">
+                <span className="text-xs font-bold text-sky-400 uppercase tracking-wider block">
+                  Phân định 3 phạm vi dự án
+                </span>
+                <ul className="text-xs text-slate-300 divide-y divide-slate-800">
+                  <li className="py-3 first:pt-0 flex items-start gap-2.5">
+                    <Compass className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span><strong className="text-white">Định hướng phát triển:</strong> Thành phố Đồng Nai theo đơn vị hành chính mới.</span>
+                  </li>
+                  <li className="py-3 flex items-start gap-2.5">
+                    <Layers className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                    <span><strong className="text-white">Triển khai ban đầu:</strong> Khu vực thành phố Biên Hòa trước sắp xếp hành chính (Biên Hòa cũ).</span>
+                  </li>
+                  <li className="py-3 last:pb-0 flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span><strong className="text-white">Khảo sát ban đầu:</strong> Trường THPT Tam Hiệp (địa điểm thử nghiệm quy trình đầu tiên).</span>
+                  </li>
+                </ul>
 
-                  <div className="pt-2 border-t border-slate-700 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">Xem mạng lưới trường học</span>
-                    <Button
-                      href="/ban-do"
-                      variant="outline"
-                      size="sm"
-                      leftIcon={<Map className="w-3.5 h-3.5 text-blue-400" />}
-                      className="text-xs text-white border-slate-600 bg-slate-800/80 hover:bg-slate-700 transition-all active:scale-[0.96]"
-                    >
-                      Mở bản đồ số
-                    </Button>
-                  </div>
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
+                  <span className="text-[11px] text-slate-400">Xem mạng lưới trường học</span>
+                  <Button
+                    href="/ban-do"
+                    variant="outline"
+                    size="sm"
+                    leftIcon={<Map className="w-3.5 h-3.5 text-sky-400" />}
+                    className="text-xs text-white border-slate-700 bg-slate-800 hover:bg-slate-700 transition-colors"
+                  >
+                    Mở bản đồ số
+                  </Button>
                 </div>
               </div>
             </div>
@@ -266,7 +260,6 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <ScrollReveal>
           <SectionHeading
-            badge={<Badge variant="primary">Số liệu giám sát</Badge>}
             title="Dữ liệu an toàn giao thông học đường"
             subtitle="Số liệu được tổng hợp trực tiếp từ cơ sở dữ liệu đã qua xác minh. Dữ liệu DEMO được tách riêng và không trộn vào thống kê thực."
           />
@@ -354,111 +347,82 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 5: QUY TRÌNH TIẾP NHẬN & XỬ LÝ 5 BƯỚC (Numbered Stagger Cards)
+          SECTION 5: QUY TRÌNH TIẾP NHẬN & XỬ LÝ 5 BƯỚC (Connected Timeline / Stepper)
          ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <ScrollReveal>
           <SectionHeading
-            badge={<Badge variant="navy">Quy trình vận hành</Badge>}
             title="Năm bước tiếp nhận và xử lý minh bạch"
             subtitle="Mọi thông tin phản ánh đều tuân thủ quy trình kiểm soát chất lượng nhiều tầng trước khi được phép xuất hiện trên bản đồ công khai."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 lg:gap-4 mt-10 sm:mt-12">
-            {/* Bước 1 */}
-            <div className="block-elevated rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full space-y-3.5 group relative hover:-translate-y-1 transition-all duration-ui">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white font-bold flex items-center justify-center text-xs transition-transform duration-micro group-hover:scale-110 shadow-xs ring-2 ring-blue-500/20">
-                    1
-                  </span>
-                  <span className="text-[10px] text-blue-600 font-semibold uppercase tracking-wider">Cộng đồng</span>
-                </div>
-                <h3 className="text-sm sm:text-base font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
-                  Gửi phản ánh
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Học sinh, phụ huynh và người dân gửi ghi nhận về ùn tắc, dừng đỗ sai hoặc điểm khuất tầm nhìn quanh cổng trường.
-                </p>
-              </div>
-              <div className="h-0.5 w-8 rounded-full bg-blue-500/60 group-hover:w-full transition-all duration-ui" />
-            </div>
+          <div className="relative mt-10 sm:mt-14">
+            {/* Đường nối ngang trên Desktop */}
+            <div className="hidden lg:block absolute top-5 left-[10%] right-[10%] h-0.5 bg-slate-200 pointer-events-none" />
 
-            {/* Bước 2 */}
-            <div className="block-elevated rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full space-y-3.5 group relative hover:-translate-y-1 transition-all duration-ui">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white font-bold flex items-center justify-center text-xs transition-transform duration-micro group-hover:scale-110 shadow-xs ring-2 ring-slate-600/20">
-                    2
-                  </span>
-                  <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Hệ thống</span>
-                </div>
-                <h3 className="text-sm sm:text-base font-bold text-navy-950 group-hover:text-slate-800 transition-colors">
-                  Tiếp nhận thông tin
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Hệ thống lưu trữ trong vùng riêng tư, mã hóa mã tra cứu bảo mật và gắn trạng thái &ldquo;Chờ xác minh&rdquo;.
-                </p>
-              </div>
-              <div className="h-0.5 w-8 rounded-full bg-slate-500/60 group-hover:w-full transition-all duration-ui" />
-            </div>
+            <ol className="relative space-y-6 lg:space-y-0 lg:grid lg:grid-cols-5 lg:gap-6 border-l-2 border-slate-200 ml-4 pl-6 lg:border-l-0 lg:ml-0 lg:pl-0">
+              {[
+                {
+                  step: 1,
+                  role: 'Cộng đồng',
+                  title: 'Gửi phản ánh',
+                  desc: 'Học sinh, phụ huynh và người dân gửi ghi nhận về ùn tắc, dừng đỗ sai hoặc điểm khuất tầm nhìn quanh cổng trường.',
+                  accent: 'bg-blue-600 text-white',
+                },
+                {
+                  step: 2,
+                  role: 'Hệ thống',
+                  title: 'Tiếp nhận thông tin',
+                  desc: 'Hệ thống lưu trữ trong vùng riêng tư, mã hóa mã tra cứu bảo mật và gắn trạng thái “Chờ xác minh”.',
+                  accent: 'bg-navy-950 text-white',
+                },
+                {
+                  step: 3,
+                  role: 'Người xác minh',
+                  title: 'Xác minh phản ánh',
+                  desc: 'Cán bộ nhà trường đối chiếu thông tin, kiểm tra hiện trường thực địa. Từ chối bắt buộc phải ghi rõ lý do.',
+                  accent: 'bg-amber-600 text-white',
+                },
+                {
+                  step: 4,
+                  role: 'Tổng hợp',
+                  title: 'Tổng hợp Hotspot',
+                  desc: 'Gom các phản ánh tương tự vào điểm cần chú ý (Hotspot), đánh giá mức độ nguy cơ thủ công (không dùng AI tự động).',
+                  accent: 'bg-slate-700 text-white',
+                },
+                {
+                  step: 5,
+                  role: 'Ban Giám Hiệu',
+                  title: 'Công khai & Xử lý',
+                  desc: 'Người phê duyệt duyệt đủ 5 điều kiện để công khai lên bản đồ; phối hợp lực lượng can thiệp và cập nhật tiến độ.',
+                  accent: 'bg-emerald-600 text-white',
+                },
+              ].map((item) => (
+                <li
+                  key={item.step}
+                  className="relative lg:flex lg:flex-col lg:items-center lg:text-center group"
+                >
+                  {/* Node tròn đánh số: trên mobile nằm đè lên đường kẻ trái, trên desktop nằm giữa đường kẻ ngang */}
+                  <div
+                    className={`-left-[37px] lg:left-auto absolute lg:relative top-0 w-10 h-10 rounded-full ${item.accent} font-bold text-sm flex items-center justify-center ring-4 ring-slate-50 shadow-xs transition-transform duration-micro group-hover:-translate-y-0.5 shrink-0 z-10`}
+                  >
+                    {item.step}
+                  </div>
 
-            {/* Bước 3 */}
-            <div className="block-elevated rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full space-y-3.5 group relative hover:-translate-y-1 transition-all duration-ui">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white font-bold flex items-center justify-center text-xs transition-transform duration-micro group-hover:scale-110 shadow-xs ring-2 ring-amber-500/20">
-                    3
-                  </span>
-                  <span className="text-[10px] text-amber-600 font-semibold uppercase tracking-wider">Người xác minh</span>
-                </div>
-                <h3 className="text-sm sm:text-base font-bold text-navy-950 group-hover:text-amber-600 transition-colors">
-                  Xác minh phản ánh
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Cán bộ nhà trường đối chiếu thông tin, kiểm tra hiện trường thực địa. Từ chối bắt buộc phải ghi rõ lý do.
-                </p>
-              </div>
-              <div className="h-0.5 w-8 rounded-full bg-amber-500/60 group-hover:w-full transition-all duration-ui" />
-            </div>
-
-            {/* Bước 4 */}
-            <div className="block-elevated rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full space-y-3.5 group relative hover:-translate-y-1 transition-all duration-ui">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 to-purple-700 text-white font-bold flex items-center justify-center text-xs transition-transform duration-micro group-hover:scale-110 shadow-xs ring-2 ring-purple-500/20">
-                    4
-                  </span>
-                  <span className="text-[10px] text-purple-600 font-semibold uppercase tracking-wider">Tổng hợp</span>
-                </div>
-                <h3 className="text-sm sm:text-base font-bold text-navy-950 group-hover:text-purple-600 transition-colors">
-                  Tổng hợp Hotspot
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Gom các phản ánh tương tự vào điểm cần chú ý (Hotspot), đánh giá mức độ nguy cơ thủ công (không dùng AI tự động).
-                </p>
-              </div>
-              <div className="h-0.5 w-8 rounded-full bg-purple-500/60 group-hover:w-full transition-all duration-ui" />
-            </div>
-
-            {/* Bước 5 */}
-            <div className="block-elevated rounded-2xl p-5 sm:p-6 flex flex-col justify-between h-full space-y-3.5 group relative hover:-translate-y-1 transition-all duration-ui">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white font-bold flex items-center justify-center text-xs transition-transform duration-micro group-hover:scale-110 shadow-xs ring-2 ring-emerald-500/20">
-                    5
-                  </span>
-                  <span className="text-[10px] text-emerald-600 font-semibold uppercase tracking-wider">Ban Giám Hiệu</span>
-                </div>
-                <h3 className="text-sm sm:text-base font-bold text-navy-950 group-hover:text-emerald-600 transition-colors">
-                  Công khai & Xử lý
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Người phê duyệt duyệt đủ 5 điều kiện để công khai lên bản đồ; phối hợp lực lượng can thiệp và cập nhật tiến độ.
-                </p>
-              </div>
-              <div className="h-0.5 w-8 rounded-full bg-emerald-500/60 group-hover:w-full transition-all duration-ui" />
-            </div>
+                  <div className="lg:mt-4 space-y-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                      {item.role}
+                    </span>
+                    <h3 className="text-base font-bold text-navy-950 group-hover:text-blue-600 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </ScrollReveal>
       </section>

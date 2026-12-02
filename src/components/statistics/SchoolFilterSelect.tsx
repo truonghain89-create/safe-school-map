@@ -111,7 +111,7 @@ export function SchoolFilterSelect({
         >
           {/* Nhóm toàn thành phố */}
           <option value="all">
-            🌐 Toàn địa bàn TP. Biên Hòa (cũ) — Tổng hợp 30 phường/xã (86 trường)
+            Toàn địa bàn TP. Biên Hòa (cũ) — Tổng hợp 30 phường/xã (86 trường)
           </option>
 
           {/* Nhóm theo từng cấp học */}

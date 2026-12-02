@@ -56,9 +56,9 @@ export function HotspotFilter({
         }
       >
         <option value="all">Tất cả mức độ nguy cơ</option>
-        <option value="attention_needed">⚠️ Cần chú ý (Vàng)</option>
-        <option value="high_risk">🛑 Nguy cơ cao (Đỏ)</option>
-        <option value="surveyed_safe">🛡️ Đã khảo sát an toàn (Xanh lá)</option>
+        <option value="attention_needed">Cần chú ý (Vàng)</option>
+        <option value="high_risk">Nguy cơ cao (Đỏ)</option>
+        <option value="surveyed_safe">Đã khảo sát an toàn (Xanh lá)</option>
       </Select>
 
       {/* Lọc Trạng thái xử lý */}
