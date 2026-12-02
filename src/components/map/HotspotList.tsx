@@ -133,12 +133,18 @@ export function HotspotList({
 
             {/* Metrics footer */}
             <div className="pt-2 border-t border-slate-100/80 flex items-center justify-between text-[10px] text-slate-500">
-              <span className="flex items-center gap-1">
-                <span className="font-semibold text-slate-700">
-                  {item.verified_report_count}
-                </span>{' '}
-                phản ánh xác minh
-              </span>
+              {item.is_demo ? (
+                <span className="font-medium text-amber-800">
+                  Mô phỏng{item.time_window ? ` • ${item.time_window}` : ''}
+                </span>
+              ) : (
+                <span className="flex items-center gap-1">
+                  <span className="font-semibold text-slate-700">
+                    {item.verified_report_count}
+                  </span>{' '}
+                  phản ánh xác minh
+                </span>
+              )}
 
               {item.latest_survey_date && (
                 <span className="flex items-center gap-1 text-slate-400">
