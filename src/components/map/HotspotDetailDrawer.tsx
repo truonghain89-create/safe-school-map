@@ -56,6 +56,34 @@ export function HotspotDetailDrawer({
   onClose,
   onFlyTo,
 }: HotspotDetailDrawerProps) {
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+    minX: number;
+    maxX: number;
+    minY: number;
+    maxY: number;
+  }>({
+    active: false,
+    startX: 0,
+    startY: 0,
+    originX: 0,
+    originY: 0,
+    minX: 0,
+    maxX: 0,
+    minY: 0,
+    maxY: 0,
+  });
+
+  useEffect(() => {
+    setOffset({ x: 0, y: 0 });
+  }, [hotspot?.hotspot_id]);
+
   if (!hotspot) return null;
 
   const statusMeta = PROCESSING_STATUS_LABELS[hotspot.processing_status];
@@ -96,34 +124,6 @@ export function HotspotDetailDrawer({
     hotspot.time_window ||
     validFromTime ||
     validUntilTime;
-
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const dragRef = useRef<{
-    active: boolean;
-    startX: number;
-    startY: number;
-    originX: number;
-    originY: number;
-    minX: number;
-    maxX: number;
-    minY: number;
-    maxY: number;
-  }>({
-    active: false,
-    startX: 0,
-    startY: 0,
-    originX: 0,
-    originY: 0,
-    minX: 0,
-    maxX: 0,
-    minY: 0,
-    maxY: 0,
-  });
-
-  useEffect(() => {
-    setOffset({ x: 0, y: 0 });
-  }, [hotspot?.hotspot_id]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
